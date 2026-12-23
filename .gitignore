@@ -3,4 +3,10 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
+data/raw/
+artifacts/transformer_model/
+*.part
+exit
+
 

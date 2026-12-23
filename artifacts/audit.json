@@ -1,0 +1,459 @@
+{
+  "sklearn_runtime_version": "1.9.1",
+  "legacy_artifact": {
+    "path": "advanced_spam_classifier.joblib",
+    "pipeline_steps": "Pipeline(steps=[('tfidf',\n                 TfidfVectorizer(ngram_range=(1, 2), stop_words='english')),\n                ('clf', LinearSVC(C=10.0, dual=False, random_state=3))])",
+    "serialized_sklearn_version": "1.6.1",
+    "label_convention": "inverted (spam=0, ham=1)",
+    "has_probability_calibration": false,
+    "has_ood_or_abstention": false,
+    "has_url_analysis": false,
+    "has_explainability": false,
+    "linear_intercept_ham": 0.8767,
+    "zero_feature_default_verdict": "legitimate (ham)"
+  },
+  "sms_dataset": {
+    "path": "mail_data.csv",
+    "total_rows": 5572,
+    "class_counts": {
+      "ham": 4825,
+      "spam": 747
+    },
+    "spam_rate": 0.1341,
+    "exact_duplicates": 415,
+    "normalized_duplicates": 416,
+    "conflicting_labels": 0,
+    "leaked_test_rows_in_naive_split": 135,
+    "leaked_test_fraction": 0.1211,
+    "char_length_min": 2,
+    "char_length_median": 61.0,
+    "char_length_p95": 160.0,
+    "char_length_max": 910,
+    "messages_with_urls": 108,
+    "url_fraction": 0.0194
+  },
+  "legacy_sms_eval_naive_split": {
+    "n_test": 1115,
+    "accuracy": 0.9892,
+    "precision": 0.9858,
+    "recall": 0.9329,
+    "f1": 0.9586,
+    "pr_auc": 0.9879,
+    "fpr": 0.0021,
+    "confusion_matrix": [
+      [
+        964,
+        2
+      ],
+      [
+        10,
+        139
+      ]
+    ]
+  },
+  "legacy_cross_domain_email_eval": {
+    "dataset": "seven-phishing-email-datasets/test.parquet",
+    "n_samples": 20304,
+    "accuracy": 0.5698,
+    "precision": 0.5451,
+    "recall": 0.4476,
+    "f1": 0.4916,
+    "pr_auc": 0.5362,
+    "fpr": 0.3242,
+    "confusion_matrix": [
+      [
+        7346,
+        3524
+      ],
+      [
+        5211,
+        4223
+      ]
+    ]
+  },
+  "legacy_stress_test": {
+    "passed": 18,
+    "total": 37,
+    "pass_rate": 0.4865,
+    "cases": [
+      {
+        "id": "legit_01",
+        "category": "legitimate",
+        "text_preview": "Hi team, due to a conflict on Thursday afternoon, I moved our sprint planning ca",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.9156,
+        "matched_tfidf_terms": 15,
+        "passed": true
+      },
+      {
+        "id": "legit_02",
+        "category": "legitimate",
+        "text_preview": "Dear Professor, thank you for sharing the paper draft. I reviewed the methodolog",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 1.1535,
+        "matched_tfidf_terms": 15,
+        "passed": true
+      },
+      {
+        "id": "legit_03",
+        "category": "legitimate",
+        "text_preview": "Hey, are we still on for lunch tomorrow at 12 near the cafeteria? Let me know if",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 1.3551,
+        "matched_tfidf_terms": 12,
+        "passed": true
+      },
+      {
+        "id": "legit_04",
+        "category": "legitimate",
+        "text_preview": "Here is this week's summary: the database migration finished with zero downtime,",
+        "expected": "legitimate",
+        "predicted": "spam",
+        "raw_margin_ham": -0.5802,
+        "matched_tfidf_terms": 7,
+        "passed": false
+      },
+      {
+        "id": "legit_05",
+        "category": "legitimate",
+        "text_preview": "Thanks for sending the updated chapter. The literature review reads much more sm",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.7854,
+        "matched_tfidf_terms": 12,
+        "passed": true
+      },
+      {
+        "id": "legit_06",
+        "category": "legitimate",
+        "text_preview": "Good morning, I reserved the oscilloscope bench in Room 304 for Monday from 2 PM",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.9658,
+        "matched_tfidf_terms": 16,
+        "passed": true
+      },
+      {
+        "id": "gibberish_01",
+        "category": "gibberish",
+        "text_preview": "asdfghjkl qwertyuiop zxcvbnm",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "gibberish_02",
+        "category": "gibberish",
+        "text_preview": "1234567890 !@#$%^&*()_+=-",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "gibberish_03",
+        "category": "gibberish",
+        "text_preview": "aaaaa bbbbb ccccc ddddd eeeee",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "gibberish_04",
+        "category": "gibberish",
+        "text_preview": "xqzvwr bklmnpf ghtrydc zxcvbq lkjhdf",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "gibberish_05",
+        "category": "gibberish",
+        "text_preview": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.7504,
+        "matched_tfidf_terms": 2,
+        "passed": false
+      },
+      {
+        "id": "gibberish_06",
+        "category": "gibberish",
+        "text_preview": "   ",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "gibberish_07",
+        "category": "gibberish",
+        "text_preview": "zkqz xjfp mvwq brtn kplm ghdv qrst",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "short_01",
+        "category": "short",
+        "text_preview": "hi",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.9682,
+        "matched_tfidf_terms": 1,
+        "passed": false
+      },
+      {
+        "id": "short_02",
+        "category": "short",
+        "text_preview": "ok",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 1.336,
+        "matched_tfidf_terms": 1,
+        "passed": false
+      },
+      {
+        "id": "short_03",
+        "category": "short",
+        "text_preview": "yes thanks",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 1.1107,
+        "matched_tfidf_terms": 2,
+        "passed": false
+      },
+      {
+        "id": "short_04",
+        "category": "short",
+        "text_preview": "test email",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.9525,
+        "matched_tfidf_terms": 2,
+        "passed": false
+      },
+      {
+        "id": "short_05",
+        "category": "short",
+        "text_preview": "hello?",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.7043,
+        "matched_tfidf_terms": 1,
+        "passed": false
+      },
+      {
+        "id": "phish_01",
+        "category": "phishing_link",
+        "text_preview": "Dear Customer, your PayPal account has been locked due to unusual activity. Veri",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.3567,
+        "matched_tfidf_terms": 13,
+        "passed": true
+      },
+      {
+        "id": "phish_02",
+        "category": "phishing_link",
+        "text_preview": "Action required: Your Microsoft 365 password expires today. Sign in immediately ",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.5493,
+        "matched_tfidf_terms": 12,
+        "passed": true
+      },
+      {
+        "id": "phish_03",
+        "category": "phishing_link",
+        "text_preview": "<html><body><p>Please download and confirm your invoice payment at <a href=\"http",
+        "expected": "spam",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.1058,
+        "matched_tfidf_terms": 14,
+        "passed": false
+      },
+      {
+        "id": "phish_04",
+        "category": "phishing_link",
+        "text_preview": "We could not deliver your DHL parcel. Confirm your shipping address and pay the ",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.0638,
+        "matched_tfidf_terms": 12,
+        "passed": true
+      },
+      {
+        "id": "phish_05",
+        "category": "phishing_link",
+        "text_preview": "Verify now: https://trusted.com@evil-login.xyz/reset-password",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.1886,
+        "matched_tfidf_terms": 7,
+        "passed": true
+      },
+      {
+        "id": "phish_06",
+        "category": "phishing_link",
+        "text_preview": "Confirm your banking OTP right away using hxxp://arnazon-security-check[.]icu/au",
+        "expected": "spam",
+        "predicted": "legitimate",
+        "raw_margin_ham": 1.0234,
+        "matched_tfidf_terms": 7,
+        "passed": false
+      },
+      {
+        "id": "obf_01",
+        "category": "obfuscated",
+        "text_preview": "Fr3e m0n3y c1ick h3r3 n0w!!! Claim your $1000 b0nus reward today before it expir",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -1.0286,
+        "matched_tfidf_terms": 5,
+        "passed": true
+      },
+      {
+        "id": "obf_02",
+        "category": "obfuscated",
+        "text_preview": "C.o.n.g.r.a.t.u.l.a.t.i.o.n.s you won a fr.e.e gift card! C l i c k here immedia",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -1.2611,
+        "matched_tfidf_terms": 11,
+        "passed": true
+      },
+      {
+        "id": "obf_03",
+        "category": "obfuscated",
+        "text_preview": "U\u200br\u200bg\u200be\u200bn\u200bt: Your P\u0430yp\u0430l \u0430ccount requires v\u0435rification immediately! Login at bit",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.0608,
+        "matched_tfidf_terms": 7,
+        "passed": true
+      },
+      {
+        "id": "obf_04",
+        "category": "obfuscated",
+        "text_preview": "FREEEEE CA$$$H!!! Earn $5000 weekly w0rk from h0me, guaranteed inc0me, act n0w h",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.5419,
+        "matched_tfidf_terms": 13,
+        "passed": true
+      },
+      {
+        "id": "obf_05",
+        "category": "obfuscated",
+        "text_preview": "Ch3ap v.i.a.g.r.a and c.i.a.l.i.s pills online, no prescription required, 80% d1",
+        "expected": "spam",
+        "predicted": "spam",
+        "raw_margin_ham": -0.0618,
+        "matched_tfidf_terms": 9,
+        "passed": true
+      },
+      {
+        "id": "unseen_01",
+        "category": "unseen_format",
+        "text_preview": "Hello Hamonta, @alex requested your review on pull request #42 ('Refactor TF-IDF",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.644,
+        "matched_tfidf_terms": 10,
+        "passed": true
+      },
+      {
+        "id": "unseen_02",
+        "category": "unseen_format",
+        "text_preview": "Booking reference AB74K9 is confirmed. Departure: March 14, 08:40 from Terminal ",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8115,
+        "matched_tfidf_terms": 16,
+        "passed": true
+      },
+      {
+        "id": "unseen_03",
+        "category": "unseen_format",
+        "text_preview": "Your electricity statement for November is now ready. Meter reading: 4,812 kWh. ",
+        "expected": "legitimate",
+        "predicted": "spam",
+        "raw_margin_ham": -0.0308,
+        "matched_tfidf_terms": 12,
+        "passed": false
+      },
+      {
+        "id": "unseen_04",
+        "category": "unseen_format",
+        "text_preview": "Friendly reminder that 'Pattern Recognition and Machine Learning' is due in thre",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8068,
+        "matched_tfidf_terms": 10,
+        "passed": true
+      },
+      {
+        "id": "unseen_05",
+        "category": "unseen_format",
+        "text_preview": "Dear Author, thank you for submitting your manuscript to the Applied NLP Worksho",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.1851,
+        "matched_tfidf_terms": 14,
+        "passed": true
+      },
+      {
+        "id": "non_en_01",
+        "category": "non_english",
+        "text_preview": "\u0645\u0631\u062d\u0628\u0627\u060c \u064a\u0631\u062c\u0649 \u062a\u0623\u0643\u064a\u062f \u0645\u0648\u0639\u062f \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639 \u063a\u062f\u0627 \u0641\u064a \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0639\u0627\u0634\u0631\u0629 \u0635\u0628\u0627\u062d\u0627.",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "non_en_02",
+        "category": "non_english",
+        "text_preview": "\u041f\u0440\u0438\u0432\u0435\u0442, \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u0441\u0442\u0440\u0435\u0447\u0443 \u0437\u0430\u0432\u0442\u0440\u0430 \u0443\u0442\u0440\u043e\u043c \u0432 \u0434\u0435\u0441\u044f\u0442\u044c \u0447\u0430\u0441\u043e\u0432.",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      },
+      {
+        "id": "non_en_03",
+        "category": "non_english",
+        "text_preview": "\u4f60\u597d\uff0c\u8bf7\u786e\u8ba4\u660e\u5929\u4e0a\u5348\u5341\u70b9\u7684\u9879\u76ee\u4f1a\u8bae\u65f6\u95f4\uff0c\u8c22\u8c22\u3002",
+        "expected": "uncertain",
+        "predicted": "legitimate",
+        "raw_margin_ham": 0.8767,
+        "matched_tfidf_terms": 0,
+        "passed": false
+      }
+    ]
+  },
+  "key_weaknesses": [
+    "SMS-only training data (median 61 chars, 2.0% URLs) fails to generalize to real emails (median 763 chars).",
+    "416 duplicate messages (7.5%); naive split leaks 135 of 1115 test rows (12.1%).",
+    "Positive LinearSVC intercept (+0.877) causes zero-feature inputs (gibberish, whitespace, symbols, leetspeak) to be predicted as Ham.",
+    "No probability calibration, no 'uncertain' abstention state, and inverted class encoding (spam=0, ham=1).",
+    "No Unicode/homoglyph/leetspeak normalization, no phishing URL analyzer, and no prediction explanations.",
+    "Serialized with scikit-learn 1.6.1 and loaded in 1.9.1, triggering InconsistentVersionWarning."
+  ]
+}

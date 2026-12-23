@@ -1,0 +1,1768 @@
+{
+  "generated_at_sklearn": "1.9.1",
+  "runtime_seconds": 518.46,
+  "production_model": {
+    "name": "SmartMail Multi-Signal + LinearSVC (C=0.5)",
+    "version": "2.0.0",
+    "artifact_path": "artifacts/smartmail_model.joblib",
+    "artifact_size_mb": 1.56,
+    "calibration_method": "sigmoid",
+    "thresholds": {
+      "low": 0.35,
+      "high": 0.65
+    },
+    "cv_f1_mean": 0.9761,
+    "cv_f1_std": 0.0024,
+    "test_metrics": {
+      "n_samples": 20258,
+      "accuracy": 0.9795,
+      "precision": 0.978,
+      "recall": 0.9779,
+      "f1": 0.9779,
+      "pr_auc": 0.9972,
+      "roc_auc": 0.9976,
+      "fpr": 0.0191,
+      "brier": 0.0156,
+      "log_loss": 0.0579,
+      "ece": 0.0017,
+      "confusion_matrix": [
+        [
+          10649,
+          207
+        ],
+        [
+          208,
+          9194
+        ]
+      ]
+    }
+  },
+  "email_dataset_info": {
+    "source": "puyang2025/seven-phishing-email-datasets",
+    "corpora": [
+      "Assassin",
+      "CEAS-08",
+      "Enron",
+      "Ling",
+      "TREC-05",
+      "TREC-06",
+      "TREC-07"
+    ],
+    "eval_raw_rows": 20300,
+    "test_raw_rows": 20304,
+    "eval_dedup_rows": 20261,
+    "exact_overlap_removed_from_test": 26,
+    "train_rows": 16208,
+    "val_calibration_rows": 4053,
+    "test_rows": 20258,
+    "train_spam_rate": 0.464,
+    "val_spam_rate": 0.4639,
+    "test_spam_rate": 0.4641,
+    "median_char_length": 805.0,
+    "p95_char_length": 5332.499999999996
+  },
+  "sms_benchmark": [
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9797,
+      "precision": 0.9735,
+      "recall": 0.8594,
+      "f1": 0.9129,
+      "pr_auc": 0.9781,
+      "roc_auc": 0.9946,
+      "fpr": 0.0033,
+      "brier": 0.0167,
+      "log_loss": 0.0747,
+      "ece": 0.0353,
+      "confusion_matrix": [
+        [
+          901,
+          3
+        ],
+        [
+          18,
+          110
+        ]
+      ],
+      "model": "Word TF-IDF + LogisticRegression"
+    },
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9835,
+      "precision": 0.9912,
+      "recall": 0.875,
+      "f1": 0.9295,
+      "pr_auc": 0.979,
+      "roc_auc": 0.9931,
+      "fpr": 0.0011,
+      "brier": 0.013,
+      "log_loss": 0.0567,
+      "ece": 0.0176,
+      "confusion_matrix": [
+        [
+          903,
+          1
+        ],
+        [
+          16,
+          112
+        ]
+      ],
+      "model": "Word+Char TF-IDF + LogisticRegression"
+    },
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9816,
+      "precision": 1.0,
+      "recall": 0.8516,
+      "f1": 0.9198,
+      "pr_auc": 0.9752,
+      "roc_auc": 0.9903,
+      "fpr": 0.0,
+      "brier": 0.0153,
+      "log_loss": 0.0644,
+      "ece": 0.0229,
+      "confusion_matrix": [
+        [
+          904,
+          0
+        ],
+        [
+          19,
+          109
+        ]
+      ],
+      "model": "Word TF-IDF + MultinomialNB"
+    },
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9719,
+      "precision": 0.8414,
+      "recall": 0.9531,
+      "f1": 0.8938,
+      "pr_auc": 0.9752,
+      "roc_auc": 0.9903,
+      "fpr": 0.0254,
+      "brier": 0.0344,
+      "log_loss": 0.1426,
+      "ece": 0.1004,
+      "confusion_matrix": [
+        [
+          881,
+          23
+        ],
+        [
+          6,
+          122
+        ]
+      ],
+      "model": "Word TF-IDF + ComplementNB"
+    },
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9845,
+      "precision": 0.9746,
+      "recall": 0.8984,
+      "f1": 0.935,
+      "pr_auc": 0.9757,
+      "roc_auc": 0.9937,
+      "fpr": 0.0033,
+      "brier": 0.0606,
+      "log_loss": 0.2728,
+      "ece": 0.2144,
+      "confusion_matrix": [
+        [
+          901,
+          3
+        ],
+        [
+          13,
+          115
+        ]
+      ],
+      "model": "Word TF-IDF + LinearSVC (baseline)"
+    },
+    {
+      "n_samples": 1032,
+      "accuracy": 0.9874,
+      "precision": 0.9832,
+      "recall": 0.9141,
+      "f1": 0.9474,
+      "pr_auc": 0.9822,
+      "roc_auc": 0.9952,
+      "fpr": 0.0022,
+      "brier": 0.0634,
+      "log_loss": 0.2824,
+      "ece": 0.2266,
+      "confusion_matrix": [
+        [
+          902,
+          2
+        ],
+        [
+          11,
+          117
+        ]
+      ],
+      "model": "Word+Char TF-IDF + LinearSVC"
+    }
+  ],
+  "cross_domain_sms_to_email": {
+    "n_samples": 20258,
+    "accuracy": 0.512,
+    "precision": 0.4779,
+    "recall": 0.5579,
+    "f1": 0.5148,
+    "pr_auc": 0.5103,
+    "roc_auc": 0.5268,
+    "fpr": 0.5277,
+    "brier": 0.2614,
+    "log_loss": 0.7181,
+    "ece": 0.0985,
+    "confusion_matrix": [
+      [
+        5127,
+        5729
+      ],
+      [
+        4157,
+        5245
+      ]
+    ],
+    "model": "SMS-trained Word+Char LinearSVC -> Real Email"
+  },
+  "email_model_comparison": [
+    {
+      "n_samples": 20258,
+      "accuracy": 0.972,
+      "precision": 0.9707,
+      "recall": 0.9689,
+      "f1": 0.9698,
+      "pr_auc": 0.9953,
+      "roc_auc": 0.996,
+      "fpr": 0.0253,
+      "brier": 0.0247,
+      "log_loss": 0.102,
+      "ece": 0.04,
+      "confusion_matrix": [
+        [
+          10581,
+          275
+        ],
+        [
+          292,
+          9110
+        ]
+      ],
+      "model": "Word TF-IDF + LogisticRegression",
+      "fit_seconds": 0.2,
+      "inference_ms_per_msg": 0.0014
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.977,
+      "precision": 0.9762,
+      "recall": 0.9743,
+      "f1": 0.9752,
+      "pr_auc": 0.9964,
+      "roc_auc": 0.997,
+      "fpr": 0.0205,
+      "brier": 0.0192,
+      "log_loss": 0.0768,
+      "ece": 0.023,
+      "confusion_matrix": [
+        [
+          10633,
+          223
+        ],
+        [
+          242,
+          9160
+        ]
+      ],
+      "model": "Word+Char TF-IDF + LogisticRegression",
+      "fit_seconds": 2.56,
+      "inference_ms_per_msg": 0.0189
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9564,
+      "precision": 0.9755,
+      "recall": 0.9294,
+      "f1": 0.9519,
+      "pr_auc": 0.9894,
+      "roc_auc": 0.9916,
+      "fpr": 0.0202,
+      "brier": 0.0356,
+      "log_loss": 0.1321,
+      "ece": 0.0318,
+      "confusion_matrix": [
+        [
+          10637,
+          219
+        ],
+        [
+          664,
+          8738
+        ]
+      ],
+      "model": "Word TF-IDF + MultinomialNB",
+      "fit_seconds": 0.01,
+      "inference_ms_per_msg": 0.0011
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9579,
+      "precision": 0.9739,
+      "recall": 0.9343,
+      "f1": 0.9537,
+      "pr_auc": 0.9894,
+      "roc_auc": 0.9916,
+      "fpr": 0.0216,
+      "brier": 0.0342,
+      "log_loss": 0.1279,
+      "ece": 0.0272,
+      "confusion_matrix": [
+        [
+          10621,
+          235
+        ],
+        [
+          618,
+          8784
+        ]
+      ],
+      "model": "Word TF-IDF + ComplementNB",
+      "fit_seconds": 0.01,
+      "inference_ms_per_msg": 0.0011
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9742,
+      "precision": 0.9716,
+      "recall": 0.9729,
+      "f1": 0.9723,
+      "pr_auc": 0.9957,
+      "roc_auc": 0.9964,
+      "fpr": 0.0246,
+      "brier": 0.0737,
+      "log_loss": 0.3012,
+      "ece": 0.2227,
+      "confusion_matrix": [
+        [
+          10589,
+          267
+        ],
+        [
+          255,
+          9147
+        ]
+      ],
+      "model": "Word TF-IDF + LinearSVC",
+      "fit_seconds": 1.01,
+      "inference_ms_per_msg": 0.0005
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9783,
+      "precision": 0.9775,
+      "recall": 0.9756,
+      "f1": 0.9766,
+      "pr_auc": 0.9967,
+      "roc_auc": 0.9973,
+      "fpr": 0.0194,
+      "brier": 0.068,
+      "log_loss": 0.2864,
+      "ece": 0.2168,
+      "confusion_matrix": [
+        [
+          10645,
+          211
+        ],
+        [
+          229,
+          9173
+        ]
+      ],
+      "model": "Word+Char TF-IDF + LinearSVC",
+      "fit_seconds": 5.85,
+      "inference_ms_per_msg": 0.0057
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9788,
+      "precision": 0.9773,
+      "recall": 0.9769,
+      "f1": 0.9771,
+      "pr_auc": 0.997,
+      "roc_auc": 0.9974,
+      "fpr": 0.0196,
+      "brier": 0.0171,
+      "log_loss": 0.0658,
+      "ece": 0.0133,
+      "confusion_matrix": [
+        [
+          10643,
+          213
+        ],
+        [
+          217,
+          9185
+        ]
+      ],
+      "model": "Multi-Signal + LogisticRegression (C=8.0)",
+      "fit_seconds": 2.69,
+      "inference_ms_per_msg": 0.0148
+    },
+    {
+      "n_samples": 20258,
+      "accuracy": 0.9793,
+      "precision": 0.9782,
+      "recall": 0.9772,
+      "f1": 0.9777,
+      "pr_auc": 0.9972,
+      "roc_auc": 0.9976,
+      "fpr": 0.0189,
+      "brier": 0.0665,
+      "log_loss": 0.2821,
+      "ece": 0.2148,
+      "confusion_matrix": [
+        [
+          10651,
+          205
+        ],
+        [
+          214,
+          9188
+        ]
+      ],
+      "model": "Multi-Signal + LinearSVC (C=0.5)",
+      "fit_seconds": 8.83,
+      "inference_ms_per_msg": 0.0058
+    }
+  ],
+  "calibration_comparison": {
+    "uncalibrated": {
+      "metrics": {
+        "n_samples": 20258,
+        "accuracy": 0.9793,
+        "precision": 0.9782,
+        "recall": 0.9772,
+        "f1": 0.9777,
+        "pr_auc": 0.9972,
+        "roc_auc": 0.9976,
+        "fpr": 0.0189,
+        "brier": 0.0665,
+        "log_loss": 0.2821,
+        "ece": 0.2148,
+        "confusion_matrix": [
+          [
+            10651,
+            205
+          ],
+          [
+            214,
+            9188
+          ]
+        ]
+      },
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "mean_pred": 0.0812,
+          "frac_pos": 0.0,
+          "count": 716
+        },
+        {
+          "bin": "0.1-0.2",
+          "mean_pred": 0.1531,
+          "frac_pos": 0.0002,
+          "count": 4149
+        },
+        {
+          "bin": "0.2-0.3",
+          "mean_pred": 0.2446,
+          "frac_pos": 0.003,
+          "count": 3987
+        },
+        {
+          "bin": "0.3-0.4",
+          "mean_pred": 0.3417,
+          "frac_pos": 0.0317,
+          "count": 1418
+        },
+        {
+          "bin": "0.4-0.5",
+          "mean_pred": 0.4456,
+          "frac_pos": 0.2622,
+          "count": 595
+        },
+        {
+          "bin": "0.5-0.6",
+          "mean_pred": 0.5527,
+          "frac_pos": 0.7399,
+          "count": 569
+        },
+        {
+          "bin": "0.6-0.7",
+          "mean_pred": 0.6587,
+          "frac_pos": 0.9685,
+          "count": 1460
+        },
+        {
+          "bin": "0.7-0.8",
+          "mean_pred": 0.7511,
+          "frac_pos": 0.9977,
+          "count": 4821
+        },
+        {
+          "bin": "0.8-0.9",
+          "mean_pred": 0.8372,
+          "frac_pos": 1.0,
+          "count": 2372
+        },
+        {
+          "bin": "0.9-1.0",
+          "mean_pred": 0.915,
+          "frac_pos": 1.0,
+          "count": 171
+        }
+      ]
+    },
+    "sigmoid": {
+      "metrics": {
+        "n_samples": 20258,
+        "accuracy": 0.9795,
+        "precision": 0.978,
+        "recall": 0.9779,
+        "f1": 0.9779,
+        "pr_auc": 0.9972,
+        "roc_auc": 0.9976,
+        "fpr": 0.0191,
+        "brier": 0.0156,
+        "log_loss": 0.0579,
+        "ece": 0.0017,
+        "confusion_matrix": [
+          [
+            10649,
+            207
+          ],
+          [
+            208,
+            9194
+          ]
+        ]
+      },
+      "val_brier": 0.01454,
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "mean_pred": 0.0053,
+          "frac_pos": 0.0057,
+          "count": 10290
+        },
+        {
+          "bin": "0.1-0.2",
+          "mean_pred": 0.1441,
+          "frac_pos": 0.1767,
+          "count": 249
+        },
+        {
+          "bin": "0.2-0.3",
+          "mean_pred": 0.2487,
+          "frac_pos": 0.2206,
+          "count": 136
+        },
+        {
+          "bin": "0.3-0.4",
+          "mean_pred": 0.3505,
+          "frac_pos": 0.3646,
+          "count": 96
+        },
+        {
+          "bin": "0.4-0.5",
+          "mean_pred": 0.4486,
+          "frac_pos": 0.4651,
+          "count": 86
+        },
+        {
+          "bin": "0.5-0.6",
+          "mean_pred": 0.5522,
+          "frac_pos": 0.525,
+          "count": 80
+        },
+        {
+          "bin": "0.6-0.7",
+          "mean_pred": 0.6548,
+          "frac_pos": 0.6415,
+          "count": 106
+        },
+        {
+          "bin": "0.7-0.8",
+          "mean_pred": 0.7537,
+          "frac_pos": 0.7143,
+          "count": 147
+        },
+        {
+          "bin": "0.8-0.9",
+          "mean_pred": 0.8549,
+          "frac_pos": 0.8622,
+          "count": 196
+        },
+        {
+          "bin": "0.9-1.0",
+          "mean_pred": 0.9936,
+          "frac_pos": 0.993,
+          "count": 8872
+        }
+      ]
+    },
+    "isotonic": {
+      "metrics": {
+        "n_samples": 20258,
+        "accuracy": 0.9792,
+        "precision": 0.9738,
+        "recall": 0.9816,
+        "f1": 0.9777,
+        "pr_auc": 0.9961,
+        "roc_auc": 0.9972,
+        "fpr": 0.0228,
+        "brier": 0.0158,
+        "log_loss": 0.0602,
+        "ece": 0.004,
+        "confusion_matrix": [
+          [
+            10608,
+            248
+          ],
+          [
+            173,
+            9229
+          ]
+        ]
+      },
+      "val_brier": 0.01382,
+      "reliability_curve": [
+        {
+          "bin": "0.0-0.1",
+          "mean_pred": 0.0045,
+          "frac_pos": 0.0073,
+          "count": 10380
+        },
+        {
+          "bin": "0.1-0.2",
+          "mean_pred": 0.1431,
+          "frac_pos": 0.1735,
+          "count": 196
+        },
+        {
+          "bin": "0.2-0.3",
+          "mean_pred": 0.2727,
+          "frac_pos": 0.2778,
+          "count": 180
+        },
+        {
+          "bin": "0.3-0.4",
+          "mean_pred": 0.3398,
+          "frac_pos": 0.4762,
+          "count": 21
+        },
+        {
+          "bin": "0.4-0.5",
+          "mean_pred": 0.4156,
+          "frac_pos": 0.75,
+          "count": 4
+        },
+        {
+          "bin": "0.5-0.6",
+          "mean_pred": 0.5293,
+          "frac_pos": 0.4824,
+          "count": 85
+        },
+        {
+          "bin": "0.6-0.7",
+          "mean_pred": 0.6152,
+          "frac_pos": 0.5403,
+          "count": 124
+        },
+        {
+          "bin": "0.7-0.8",
+          "mean_pred": 0.7188,
+          "frac_pos": 0.7183,
+          "count": 213
+        },
+        {
+          "bin": "0.8-0.9",
+          "mean_pred": 0.8892,
+          "frac_pos": 0.7407,
+          "count": 27
+        },
+        {
+          "bin": "0.9-1.0",
+          "mean_pred": 0.9936,
+          "frac_pos": 0.9911,
+          "count": 9028
+        }
+      ]
+    }
+  },
+  "threshold_curve": [
+    {
+      "threshold": 0.1,
+      "precision": 0.9373,
+      "recall": 0.9937,
+      "f1": 0.9647,
+      "fpr": 0.0576
+    },
+    {
+      "threshold": 0.15,
+      "precision": 0.9484,
+      "recall": 0.9912,
+      "f1": 0.9693,
+      "fpr": 0.0467
+    },
+    {
+      "threshold": 0.2,
+      "precision": 0.9568,
+      "recall": 0.989,
+      "f1": 0.9726,
+      "fpr": 0.0387
+    },
+    {
+      "threshold": 0.25,
+      "precision": 0.9623,
+      "recall": 0.9876,
+      "f1": 0.9748,
+      "fpr": 0.0335
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.9672,
+      "recall": 0.9859,
+      "f1": 0.9765,
+      "fpr": 0.0289
+    },
+    {
+      "threshold": 0.35,
+      "precision": 0.9705,
+      "recall": 0.9846,
+      "f1": 0.9775,
+      "fpr": 0.0259
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.9733,
+      "recall": 0.9821,
+      "f1": 0.9777,
+      "fpr": 0.0233
+    },
+    {
+      "threshold": 0.45,
+      "precision": 0.976,
+      "recall": 0.9801,
+      "f1": 0.978,
+      "fpr": 0.0209
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.978,
+      "recall": 0.9779,
+      "f1": 0.9779,
+      "fpr": 0.0191
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.9799,
+      "recall": 0.976,
+      "f1": 0.9779,
+      "fpr": 0.0173
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.9819,
+      "recall": 0.9734,
+      "f1": 0.9776,
+      "fpr": 0.0156
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.984,
+      "recall": 0.9704,
+      "f1": 0.9772,
+      "fpr": 0.0136
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.9858,
+      "recall": 0.9662,
+      "f1": 0.9759,
+      "fpr": 0.0121
+    },
+    {
+      "threshold": 0.75,
+      "precision": 0.9879,
+      "recall": 0.9616,
+      "f1": 0.9746,
+      "fpr": 0.0102
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.9902,
+      "recall": 0.955,
+      "f1": 0.9723,
+      "fpr": 0.0082
+    },
+    {
+      "threshold": 0.85,
+      "precision": 0.9914,
+      "recall": 0.9475,
+      "f1": 0.9689,
+      "fpr": 0.0071
+    },
+    {
+      "threshold": 0.9,
+      "precision": 0.993,
+      "recall": 0.937,
+      "f1": 0.9642,
+      "fpr": 0.0057
+    }
+  ],
+  "selective_abstention_eval": {
+    "thresholds": {
+      "low": 0.35,
+      "high": 0.65
+    },
+    "coverage": 0.9869,
+    "abstention_rate": 0.0131,
+    "abstained_count": 266,
+    "selective_accuracy": 0.9853,
+    "selective_precision": 0.984,
+    "selective_recall": 0.9844,
+    "selective_f1": 0.9842,
+    "selective_fpr": 0.0138,
+    "confusion_matrix": [
+      [
+        10575,
+        148
+      ],
+      [
+        145,
+        9124
+      ]
+    ]
+  },
+  "per_corpus_test_metrics": [
+    {
+      "n_samples": 614,
+      "accuracy": 0.9593,
+      "precision": 0.9162,
+      "recall": 0.9511,
+      "f1": 0.9333,
+      "pr_auc": 0.9789,
+      "roc_auc": 0.9878,
+      "fpr": 0.0372,
+      "brier": 0.0329,
+      "log_loss": 0.1224,
+      "ece": 0.0182,
+      "confusion_matrix": [
+        [
+          414,
+          16
+        ],
+        [
+          9,
+          175
+        ]
+      ],
+      "corpus": "Assassin"
+    },
+    {
+      "n_samples": 4010,
+      "accuracy": 0.9878,
+      "precision": 0.9827,
+      "recall": 0.9955,
+      "f1": 0.9891,
+      "pr_auc": 0.9984,
+      "roc_auc": 0.9982,
+      "fpr": 0.0219,
+      "brier": 0.0102,
+      "log_loss": 0.0432,
+      "ece": 0.0075,
+      "confusion_matrix": [
+        [
+          1742,
+          39
+        ],
+        [
+          10,
+          2219
+        ]
+      ],
+      "corpus": "CEAS-08"
+    },
+    {
+      "n_samples": 3064,
+      "accuracy": 0.9827,
+      "precision": 0.9761,
+      "recall": 0.9876,
+      "f1": 0.9818,
+      "pr_auc": 0.9984,
+      "roc_auc": 0.9986,
+      "fpr": 0.0217,
+      "brier": 0.0128,
+      "log_loss": 0.0462,
+      "ece": 0.0054,
+      "confusion_matrix": [
+        [
+          1581,
+          35
+        ],
+        [
+          18,
+          1430
+        ]
+      ],
+      "corpus": "Enron"
+    },
+    {
+      "n_samples": 291,
+      "accuracy": 0.9863,
+      "precision": 0.9535,
+      "recall": 0.9535,
+      "f1": 0.9535,
+      "pr_auc": 0.9936,
+      "roc_auc": 0.9988,
+      "fpr": 0.0081,
+      "brier": 0.0108,
+      "log_loss": 0.039,
+      "ece": 0.0219,
+      "confusion_matrix": [
+        [
+          246,
+          2
+        ],
+        [
+          2,
+          41
+        ]
+      ],
+      "corpus": "Ling"
+    },
+    {
+      "n_samples": 5330,
+      "accuracy": 0.9704,
+      "precision": 0.9644,
+      "recall": 0.9644,
+      "f1": 0.9644,
+      "pr_auc": 0.9939,
+      "roc_auc": 0.9956,
+      "fpr": 0.0254,
+      "brier": 0.0222,
+      "log_loss": 0.0807,
+      "ece": 0.0092,
+      "confusion_matrix": [
+        [
+          3032,
+          79
+        ],
+        [
+          79,
+          2140
+        ]
+      ],
+      "corpus": "TREC-05"
+    },
+    {
+      "n_samples": 1619,
+      "accuracy": 0.9771,
+      "precision": 0.9443,
+      "recall": 0.957,
+      "f1": 0.9506,
+      "pr_auc": 0.992,
+      "roc_auc": 0.9974,
+      "fpr": 0.0168,
+      "brier": 0.0163,
+      "log_loss": 0.0579,
+      "ece": 0.0108,
+      "confusion_matrix": [
+        [
+          1226,
+          21
+        ],
+        [
+          16,
+          356
+        ]
+      ],
+      "corpus": "TREC-06"
+    },
+    {
+      "n_samples": 5330,
+      "accuracy": 0.9833,
+      "precision": 0.9947,
+      "recall": 0.9745,
+      "f1": 0.9845,
+      "pr_auc": 0.9989,
+      "roc_auc": 0.9988,
+      "fpr": 0.0062,
+      "brier": 0.0128,
+      "log_loss": 0.0466,
+      "ece": 0.0144,
+      "confusion_matrix": [
+        [
+          2408,
+          15
+        ],
+        [
+          74,
+          2833
+        ]
+      ],
+      "corpus": "TREC-07"
+    }
+  ],
+  "unseen_corpus_loco": [
+    {
+      "n_samples": 614,
+      "accuracy": 0.8893,
+      "precision": 0.771,
+      "recall": 0.8967,
+      "f1": 0.8291,
+      "pr_auc": 0.9127,
+      "roc_auc": 0.9541,
+      "fpr": 0.114,
+      "brier": 0.1249,
+      "log_loss": 0.4196,
+      "ece": 0.2092,
+      "confusion_matrix": [
+        [
+          381,
+          49
+        ],
+        [
+          19,
+          165
+        ]
+      ],
+      "heldout_corpus": "Assassin"
+    },
+    {
+      "n_samples": 291,
+      "accuracy": 0.945,
+      "precision": 0.7547,
+      "recall": 0.9302,
+      "f1": 0.8333,
+      "pr_auc": 0.96,
+      "roc_auc": 0.991,
+      "fpr": 0.0524,
+      "brier": 0.1241,
+      "log_loss": 0.4267,
+      "ece": 0.3101,
+      "confusion_matrix": [
+        [
+          235,
+          13
+        ],
+        [
+          3,
+          40
+        ]
+      ],
+      "heldout_corpus": "Ling"
+    }
+  ],
+  "ood_evaluation": {
+    "n_ood_samples": 186,
+    "n_in_dist_samples": 1000,
+    "ood_rejection_rate": 0.957,
+    "ood_rejected_count": 178,
+    "in_dist_false_ood_rate": 0.009,
+    "in_dist_acceptance_rate": 0.991,
+    "in_dist_total_uncertain_rate": 0.025,
+    "ood_auroc": 0.9731,
+    "bigram_threshold": -4.1142,
+    "by_category": [
+      {
+        "category": "keyboard_mash",
+        "rejected": 40,
+        "total": 40,
+        "rejection_rate": 1.0
+      },
+      {
+        "category": "random_consonants",
+        "rejected": 40,
+        "total": 40,
+        "rejection_rate": 1.0
+      },
+      {
+        "category": "repeated_chars",
+        "rejected": 22,
+        "total": 30,
+        "rejection_rate": 0.7333
+      },
+      {
+        "category": "symbols_numbers",
+        "rejected": 30,
+        "total": 30,
+        "rejection_rate": 1.0
+      },
+      {
+        "category": "short_message",
+        "rejected": 30,
+        "total": 30,
+        "rejection_rate": 1.0
+      },
+      {
+        "category": "non_english",
+        "rejected": 12,
+        "total": 12,
+        "rejection_rate": 1.0
+      },
+      {
+        "category": "placeholder",
+        "rejected": 4,
+        "total": 4,
+        "rejection_rate": 1.0
+      }
+    ]
+  },
+  "stress_tests": {
+    "passed": 35,
+    "total": 37,
+    "pass_rate": 0.9459,
+    "by_category": [
+      {
+        "category": "legitimate",
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      },
+      {
+        "category": "gibberish",
+        "passed": 7,
+        "total": 7,
+        "pass_rate": 1.0
+      },
+      {
+        "category": "short",
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      {
+        "category": "phishing_link",
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      },
+      {
+        "category": "obfuscated",
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      {
+        "category": "unseen_format",
+        "passed": 3,
+        "total": 5,
+        "pass_rate": 0.6
+      },
+      {
+        "category": "non_english",
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      }
+    ],
+    "cases": [
+      {
+        "id": "legit_01",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0001,
+        "confidence": 0.9999,
+        "risk_score": 0,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Hi team, due to a conflict on Thursday afternoon, I moved our sprint planning ca",
+        "decision_reason": "Calibrated spam/phishing probability (0.0%) is below the legitimate threshold (35%).",
+        "latency_ms": 115.09
+      },
+      {
+        "id": "legit_02",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0006,
+        "confidence": 0.9994,
+        "risk_score": 0,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Dear Professor, thank you for sharing the paper draft. I reviewed the methodolog",
+        "decision_reason": "Calibrated spam/phishing probability (0.1%) is below the legitimate threshold (35%).",
+        "latency_ms": 101.83
+      },
+      {
+        "id": "legit_03",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.005,
+        "confidence": 0.995,
+        "risk_score": 1,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Hey, are we still on for lunch tomorrow at 12 near the cafeteria? Let me know if",
+        "decision_reason": "Calibrated spam/phishing probability (0.5%) is below the legitimate threshold (35%).",
+        "latency_ms": 137.49
+      },
+      {
+        "id": "legit_04",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0591,
+        "confidence": 0.9409,
+        "risk_score": 6,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Here is this week's summary: the database migration finished with zero downtime,",
+        "decision_reason": "Calibrated spam/phishing probability (5.9%) is below the legitimate threshold (35%).",
+        "latency_ms": 111.42
+      },
+      {
+        "id": "legit_05",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0039,
+        "confidence": 0.9961,
+        "risk_score": 0,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Thanks for sending the updated chapter. The literature review reads much more sm",
+        "decision_reason": "Calibrated spam/phishing probability (0.4%) is below the legitimate threshold (35%).",
+        "latency_ms": 115.52
+      },
+      {
+        "id": "legit_06",
+        "category": "legitimate",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0023,
+        "confidence": 0.9977,
+        "risk_score": 0,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Good morning, I reserved the oscilloscope bench in Room 304 for Monday from 2 PM",
+        "decision_reason": "Calibrated spam/phishing probability (0.2%) is below the legitimate threshold (35%).",
+        "latency_ms": 123.64
+      },
+      {
+        "id": "gibberish_01",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.8284,
+        "confidence": 0.0,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "asdfghjkl qwertyuiop zxcvbnm",
+        "decision_reason": "Message appears to be gibberish or random characters \u2014 abstaining instead of guessing.",
+        "latency_ms": 112.81
+      },
+      {
+        "id": "gibberish_02",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.4319,
+        "confidence": 0.02,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "1234567890 !@#$%^&*()_+=-",
+        "decision_reason": "Message appears to be gibberish or random characters \u2014 abstaining instead of guessing.",
+        "latency_ms": 127.6
+      },
+      {
+        "id": "gibberish_03",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.8074,
+        "confidence": 0.45,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "aaaaa bbbbb ccccc ddddd eeeee",
+        "decision_reason": "Message appears to be gibberish or random characters \u2014 abstaining instead of guessing.",
+        "latency_ms": 127.56
+      },
+      {
+        "id": "gibberish_04",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.807,
+        "confidence": 0.0,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "xqzvwr bklmnpf ghtrydc zxcvbq lkjhdf",
+        "decision_reason": "Message appears to be gibberish or random characters \u2014 abstaining instead of guessing.",
+        "latency_ms": 130.95
+      },
+      {
+        "id": "gibberish_05",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.8563,
+        "confidence": 0.15,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i",
+        "decision_reason": "Text resembles placeholder content rather than a real email.",
+        "latency_ms": 116.74
+      },
+      {
+        "id": "gibberish_06",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.5,
+        "confidence": 0.0,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "   ",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 1.13
+      },
+      {
+        "id": "gibberish_07",
+        "category": "gibberish",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.8738,
+        "confidence": 0.05,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "zkqz xjfp mvwq brtn kplm ghdv qrst",
+        "decision_reason": "Message appears to be gibberish or random characters \u2014 abstaining instead of guessing.",
+        "latency_ms": 131.87
+      },
+      {
+        "id": "short_01",
+        "category": "short",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.8804,
+        "confidence": 0.28,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "hi",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 112.6
+      },
+      {
+        "id": "short_02",
+        "category": "short",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.3532,
+        "confidence": 0.28,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "ok",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 109.62
+      },
+      {
+        "id": "short_03",
+        "category": "short",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.0,
+        "confidence": 0.28,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "yes thanks",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 123.85
+      },
+      {
+        "id": "short_04",
+        "category": "short",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.2269,
+        "confidence": 0.28,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "test email",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 125.01
+      },
+      {
+        "id": "short_05",
+        "category": "short",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.9371,
+        "confidence": 0.28,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "hello?",
+        "decision_reason": "Message is too short for reliable classification \u2014 abstaining.",
+        "latency_ms": 119.53
+      },
+      {
+        "id": "phish_01",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.9998,
+        "confidence": 0.9998,
+        "risk_score": 100,
+        "max_url_risk": 100,
+        "is_ood": false,
+        "text_preview": "Dear Customer, your PayPal account has been locked due to unusual activity. Veri",
+        "decision_reason": "Calibrated probability (100.0%) combined with a critical phishing link (risk score 100/100) indicates phishing/spam.",
+        "latency_ms": 156.37
+      },
+      {
+        "id": "phish_02",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.801,
+        "confidence": 0.95,
+        "risk_score": 83,
+        "max_url_risk": 83,
+        "is_ood": false,
+        "text_preview": "Action required: Your Microsoft 365 password expires today. Sign in immediately ",
+        "decision_reason": "Calibrated probability (80.1%) combined with a critical phishing link (risk score 83/100) indicates phishing/spam.",
+        "latency_ms": 133.8
+      },
+      {
+        "id": "phish_03",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.585,
+        "confidence": 0.885,
+        "risk_score": 100,
+        "max_url_risk": 100,
+        "is_ood": false,
+        "text_preview": "<html><body><p>Please download and confirm your invoice payment at <a href=\"http",
+        "decision_reason": "Calibrated probability (58.5%) combined with a critical phishing link (risk score 100/100) indicates phishing/spam.",
+        "latency_ms": 134.5
+      },
+      {
+        "id": "phish_04",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.5811,
+        "confidence": 0.8811,
+        "risk_score": 100,
+        "max_url_risk": 100,
+        "is_ood": false,
+        "text_preview": "We could not deliver your DHL parcel. Confirm your shipping address and pay the ",
+        "decision_reason": "Calibrated probability (58.1%) combined with a critical phishing link (risk score 100/100) indicates phishing/spam.",
+        "latency_ms": 130.03
+      },
+      {
+        "id": "phish_05",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.9823,
+        "confidence": 0.9823,
+        "risk_score": 98,
+        "max_url_risk": 95,
+        "is_ood": false,
+        "text_preview": "Verify now: https://trusted.com@evil-login.xyz/reset-password",
+        "decision_reason": "Calibrated probability (98.2%) combined with a critical phishing link (risk score 95/100) indicates phishing/spam.",
+        "latency_ms": 128.55
+      },
+      {
+        "id": "phish_06",
+        "category": "phishing_link",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.9987,
+        "confidence": 0.9987,
+        "risk_score": 100,
+        "max_url_risk": 100,
+        "is_ood": false,
+        "text_preview": "Confirm your banking OTP right away using hxxp://arnazon-security-check[.]icu/au",
+        "decision_reason": "Calibrated probability (99.9%) combined with a critical phishing link (risk score 100/100) indicates phishing/spam.",
+        "latency_ms": 126.85
+      },
+      {
+        "id": "obf_01",
+        "category": "obfuscated",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 1.0,
+        "confidence": 1.0,
+        "risk_score": 100,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Fr3e m0n3y c1ick h3r3 n0w!!! Claim your $1000 b0nus reward today before it expir",
+        "decision_reason": "Calibrated spam/phishing probability (100.0%) exceeds the spam threshold (65%).",
+        "latency_ms": 143.94
+      },
+      {
+        "id": "obf_02",
+        "category": "obfuscated",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.9996,
+        "confidence": 0.9996,
+        "risk_score": 100,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "C.o.n.g.r.a.t.u.l.a.t.i.o.n.s you won a fr.e.e gift card! C l i c k here immedia",
+        "decision_reason": "Calibrated spam/phishing probability (100.0%) exceeds the spam threshold (65%).",
+        "latency_ms": 128.45
+      },
+      {
+        "id": "obf_03",
+        "category": "obfuscated",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 1.0,
+        "confidence": 1.0,
+        "risk_score": 100,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "U\u200br\u200bg\u200be\u200bn\u200bt: Your P\u0430yp\u0430l \u0430ccount requires v\u0435rification immediately! Login at bit",
+        "decision_reason": "Calibrated spam/phishing probability (100.0%) exceeds the spam threshold (65%).",
+        "latency_ms": 126.67
+      },
+      {
+        "id": "obf_04",
+        "category": "obfuscated",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 0.9999,
+        "confidence": 0.9999,
+        "risk_score": 100,
+        "max_url_risk": 38,
+        "is_ood": false,
+        "text_preview": "FREEEEE CA$$$H!!! Earn $5000 weekly w0rk from h0me, guaranteed inc0me, act n0w h",
+        "decision_reason": "Calibrated spam/phishing probability (100.0%) exceeds the spam threshold (65%).",
+        "latency_ms": 129.67
+      },
+      {
+        "id": "obf_05",
+        "category": "obfuscated",
+        "expected": "spam",
+        "predicted": "spam",
+        "passed": true,
+        "spam_probability": 1.0,
+        "confidence": 1.0,
+        "risk_score": 100,
+        "max_url_risk": 38,
+        "is_ood": false,
+        "text_preview": "Ch3ap v.i.a.g.r.a and c.i.a.l.i.s pills online, no prescription required, 80% d1",
+        "decision_reason": "Calibrated spam/phishing probability (100.0%) exceeds the spam threshold (65%).",
+        "latency_ms": 134.32
+      },
+      {
+        "id": "unseen_01",
+        "category": "unseen_format",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0586,
+        "confidence": 0.9414,
+        "risk_score": 6,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Hello Hamonta, @alex requested your review on pull request #42 ('Refactor TF-IDF",
+        "decision_reason": "Calibrated spam/phishing probability (5.9%) is below the legitimate threshold (35%).",
+        "latency_ms": 111.63
+      },
+      {
+        "id": "unseen_02",
+        "category": "unseen_format",
+        "expected": "legitimate",
+        "predicted": "uncertain",
+        "passed": false,
+        "spam_probability": 0.5554,
+        "confidence": 0.1108,
+        "risk_score": 56,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Booking reference AB74K9 is confirmed. Departure: March 14, 08:40 from Terminal ",
+        "decision_reason": "Calibrated probability (55.5%) falls inside the uncertainty zone (35%\u201365%) \u2014 manual review recommended.",
+        "latency_ms": 139.68
+      },
+      {
+        "id": "unseen_03",
+        "category": "unseen_format",
+        "expected": "legitimate",
+        "predicted": "spam",
+        "passed": false,
+        "spam_probability": 0.7284,
+        "confidence": 0.7284,
+        "risk_score": 73,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Your electricity statement for November is now ready. Meter reading: 4,812 kWh. ",
+        "decision_reason": "Calibrated spam/phishing probability (72.8%) exceeds the spam threshold (65%).",
+        "latency_ms": 139.06
+      },
+      {
+        "id": "unseen_04",
+        "category": "unseen_format",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.207,
+        "confidence": 0.793,
+        "risk_score": 21,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Friendly reminder that 'Pattern Recognition and Machine Learning' is due in thre",
+        "decision_reason": "Calibrated spam/phishing probability (20.7%) is below the legitimate threshold (35%).",
+        "latency_ms": 122.05
+      },
+      {
+        "id": "unseen_05",
+        "category": "unseen_format",
+        "expected": "legitimate",
+        "predicted": "legitimate",
+        "passed": true,
+        "spam_probability": 0.0167,
+        "confidence": 0.9833,
+        "risk_score": 2,
+        "max_url_risk": 0,
+        "is_ood": false,
+        "text_preview": "Dear Author, thank you for submitting your manuscript to the Applied NLP Worksho",
+        "decision_reason": "Calibrated spam/phishing probability (1.7%) is below the legitimate threshold (35%).",
+        "latency_ms": 139.25
+      },
+      {
+        "id": "non_en_01",
+        "category": "non_english",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.7023,
+        "confidence": 0.02,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "\u0645\u0631\u062d\u0628\u0627\u060c \u064a\u0631\u062c\u0649 \u062a\u0623\u0643\u064a\u062f \u0645\u0648\u0639\u062f \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639 \u063a\u062f\u0627 \u0641\u064a \u0627\u0644\u0633\u0627\u0639\u0629 \u0627\u0644\u0639\u0627\u0634\u0631\u0629 \u0635\u0628\u0627\u062d\u0627.",
+        "decision_reason": "Message is largely non-English / non-Latin script outside training distribution.",
+        "latency_ms": 126.85
+      },
+      {
+        "id": "non_en_02",
+        "category": "non_english",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.6945,
+        "confidence": 0.02,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "\u041f\u0440\u0438\u0432\u0435\u0442, \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435, \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430, \u0432\u0441\u0442\u0440\u0435\u0447\u0443 \u0437\u0430\u0432\u0442\u0440\u0430 \u0443\u0442\u0440\u043e\u043c \u0432 \u0434\u0435\u0441\u044f\u0442\u044c \u0447\u0430\u0441\u043e\u0432.",
+        "decision_reason": "Message is largely non-English / non-Latin script outside training distribution.",
+        "latency_ms": 126.31
+      },
+      {
+        "id": "non_en_03",
+        "category": "non_english",
+        "expected": "uncertain",
+        "predicted": "uncertain",
+        "passed": true,
+        "spam_probability": 0.7292,
+        "confidence": 0.02,
+        "risk_score": 20,
+        "max_url_risk": 0,
+        "is_ood": true,
+        "text_preview": "\u4f60\u597d\uff0c\u8bf7\u786e\u8ba4\u660e\u5929\u4e0a\u5348\u5341\u70b9\u7684\u9879\u76ee\u4f1a\u8bae\u65f6\u95f4\uff0c\u8c22\u8c22\u3002",
+        "decision_reason": "Message is largely non-English / non-Latin script outside training distribution.",
+        "latency_ms": 126.92
+      }
+    ]
+  },
+  "transformer_benchmark": {
+    "model_name": "nreimers/MiniLM-L6-H384-uncased",
+    "device": "cpu",
+    "train_rows": 3200,
+    "epochs": 2,
+    "max_length": 128,
+    "train_seconds": 663.61,
+    "inference_ms_per_msg": 24.397,
+    "metrics": {
+      "model": "Transformer (nreimers/MiniLM-L6-H384-uncased)",
+      "n_samples": 2000,
+      "accuracy": 0.944,
+      "precision": 0.9605,
+      "recall": 0.917,
+      "f1": 0.9383,
+      "pr_auc": 0.9775,
+      "roc_auc": 0.9834,
+      "fpr": 0.0326,
+      "brier": 0.0451,
+      "log_loss": 0.1752,
+      "ece": 0.0302,
+      "confusion_matrix": [
+        [
+          1037,
+          35
+        ],
+        [
+          77,
+          851
+        ]
+      ]
+    }
+  }
+}

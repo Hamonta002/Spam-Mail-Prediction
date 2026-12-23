@@ -1,44 +1,48 @@
+"""SmartMail AI — Streamlit multipage entry point."""
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
 import streamlit as st
-import joblib
 
-# Load the trained machine learning pipeline
-model = joblib.load("advanced_spam_classifier.joblib")
+REPO_ROOT = Path(__file__).resolve().parent
+SRC_DIR = REPO_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
-# Page configuration
 st.set_page_config(
-    page_title="Spam Mail Detector",
-    page_icon="📧",
-    layout="centered"
+    page_title="SmartMail AI — Spam & phishing detection",
+    page_icon=":material/shield:",
+    layout="wide",
 )
 
-# Title
-st.title("📧 Spam Mail Detector")
-
-st.write(
-    "Enter an email message below and the machine learning model "
-    "will classify it as Spam or Ham."
+analyze_page = st.Page(
+    "app_pages/analyze.py",
+    title="Analyze email",
+    icon=":material/mark_email_read:",
+    default=True,
+)
+batch_page = st.Page(
+    "app_pages/batch.py",
+    title="Batch scanner",
+    icon=":material/stacks:",
+)
+lab_page = st.Page(
+    "app_pages/model_lab.py",
+    title="Model lab & benchmarks",
+    icon=":material/analytics:",
 )
 
-# Email input
-user_input = st.text_area(
-    "Email Content",
-    height=250,
-    placeholder="Paste your email message here..."
-)
+nav = st.navigation([analyze_page, batch_page, lab_page])
 
-# Analyze button
-if st.button("Analyze Email"):
+with st.sidebar:
+    st.markdown("### :material/shield: SmartMail AI")
+    st.caption(
+        "Calibrated spam & phishing detector with OOD abstention, "
+        "link inspection, and model explanations."
+    )
+    st.badge("v2.0 · Calibrated ML", icon=":material/verified:", color="blue")
+    st.caption("Never click links inside suspicious messages. All URL checks run statically offline.")
 
-    if user_input.strip():
-
-        # The saved pipeline handles TF-IDF + model prediction
-        prediction = model.predict([user_input])[0]
-
-        if prediction == 1:
-            st.success("✅ Ham — This appears to be a normal email.")
-        else:
-            st.error("🚨 Spam — This email appears to be spam.")
-
-    else:
-        st.warning("⚠️ Please enter an email message first.")
-        
+nav.run()

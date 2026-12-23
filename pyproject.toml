@@ -1,0 +1,9 @@
+[project]
+name = "smartmail-ai"
+version = "2.0.0"
+description = "SmartMail AI — Intelligent Spam and Phishing Detection"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

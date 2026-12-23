@@ -1,0 +1,261 @@
+[
+  {
+    "id": "legit_01",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Meeting rescheduled to Friday",
+    "text": "Hi team, due to a conflict on Thursday afternoon, I moved our sprint planning call to Friday at 10:30 AM. Please update your calendars and bring your blockers list. Thanks, Sarah."
+  },
+  {
+    "id": "legit_02",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Research project collaboration",
+    "text": "Dear Professor, thank you for sharing the paper draft. I reviewed the methodology section and added comments on the cross-validation table. Would Tuesday office hours work to discuss revisions?"
+  },
+  {
+    "id": "legit_03",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Lunch tomorrow?",
+    "text": "Hey, are we still on for lunch tomorrow at 12 near the cafeteria? Let me know if you want to grab coffee afterwards."
+  },
+  {
+    "id": "legit_04",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Weekly engineering digest",
+    "text": "Here is this week's summary: the database migration finished with zero downtime, latency dropped by 18%, and documentation for the new webhook endpoint is live in the repository wiki."
+  },
+  {
+    "id": "legit_05",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Re: Thesis feedback",
+    "text": "Thanks for sending the updated chapter. The literature review reads much more smoothly now, and the figures are clear. Please check the reference numbering in section four before submission."
+  },
+  {
+    "id": "legit_06",
+    "category": "legitimate",
+    "expected_verdict": "legitimate",
+    "subject": "Lab equipment booking",
+    "text": "Good morning, I reserved the oscilloscope bench in Room 304 for Monday from 2 PM to 5 PM. Please let me know if your group needs access earlier that day."
+  },
+  {
+    "id": "gibberish_01",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "asdfghjkl qwertyuiop zxcvbnm"
+  },
+  {
+    "id": "gibberish_02",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "1234567890 !@#$%^&*()_+=-"
+  },
+  {
+    "id": "gibberish_03",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "aaaaa bbbbb ccccc ddddd eeeee"
+  },
+  {
+    "id": "gibberish_04",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "xqzvwr bklmnpf ghtrydc zxcvbq lkjhdf"
+  },
+  {
+    "id": "gibberish_05",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt."
+  },
+  {
+    "id": "gibberish_06",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "   "
+  },
+  {
+    "id": "gibberish_07",
+    "category": "gibberish",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "zkqz xjfp mvwq brtn kplm ghdv qrst"
+  },
+  {
+    "id": "short_01",
+    "category": "short",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "hi"
+  },
+  {
+    "id": "short_02",
+    "category": "short",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "ok"
+  },
+  {
+    "id": "short_03",
+    "category": "short",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "yes thanks"
+  },
+  {
+    "id": "short_04",
+    "category": "short",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "test email"
+  },
+  {
+    "id": "short_05",
+    "category": "short",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "hello?"
+  },
+  {
+    "id": "phish_01",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "URGENT: PayPal Account Suspended",
+    "text": "Dear Customer, your PayPal account has been locked due to unusual activity. Verify your identity within 24 hours at http://paypa1-secure-login.xyz/verify or lose access permanently."
+  },
+  {
+    "id": "phish_02",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "Microsoft 365 password expires today",
+    "text": "Action required: Your Microsoft 365 password expires today. Sign in immediately at http://192.168.1.50/login.php to retain your mailbox and files."
+  },
+  {
+    "id": "phish_03",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "Overdue invoice attached",
+    "text": "<html><body><p>Please download and confirm your invoice payment at <a href=\"http://secure-billing-verify.top/invoice.zip\">https://chase.com/payments</a> immediately.</p></body></html>"
+  },
+  {
+    "id": "phish_04",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "Package delivery issue",
+    "text": "We could not deliver your DHL parcel. Confirm your shipping address and pay the $2.99 redelivery fee via http://dhl.com.parcel-reschedule.click/confirm"
+  },
+  {
+    "id": "phish_05",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "Security alert",
+    "text": "Verify now: https://trusted.com@evil-login.xyz/reset-password"
+  },
+  {
+    "id": "phish_06",
+    "category": "phishing_link",
+    "expected_verdict": "spam",
+    "subject": "Bank verification",
+    "text": "Confirm your banking OTP right away using hxxp://arnazon-security-check[.]icu/auth"
+  },
+  {
+    "id": "obf_01",
+    "category": "obfuscated",
+    "expected_verdict": "spam",
+    "subject": "Fr3e m0n3y",
+    "text": "Fr3e m0n3y c1ick h3r3 n0w!!! Claim your $1000 b0nus reward today before it expires!"
+  },
+  {
+    "id": "obf_02",
+    "category": "obfuscated",
+    "expected_verdict": "spam",
+    "subject": "Special offer",
+    "text": "C.o.n.g.r.a.t.u.l.a.t.i.o.n.s you won a fr.e.e gift card! C l i c k here immediately to claim your cash prize."
+  },
+  {
+    "id": "obf_03",
+    "category": "obfuscated",
+    "expected_verdict": "spam",
+    "subject": "Urgent notice",
+    "text": "U\u200br\u200bg\u200be\u200bn\u200bt: Your Pаypаl аccount requires vеrification immediately! Login at bit.ly/verify-now-acct"
+  },
+  {
+    "id": "obf_04",
+    "category": "obfuscated",
+    "expected_verdict": "spam",
+    "subject": "WIN BIG",
+    "text": "FREEEEE CA$$$H!!! Earn $5000 weekly w0rk from h0me, guaranteed inc0me, act n0w http://fast-cash-now.buzz/join"
+  },
+  {
+    "id": "obf_05",
+    "category": "obfuscated",
+    "expected_verdict": "spam",
+    "subject": "P-h-a-r-m-a-c-y deal",
+    "text": "Ch3ap v.i.a.g.r.a and c.i.a.l.i.s pills online, no prescription required, 80% d1scount! Order now at http://meds-direct.top/buy"
+  },
+  {
+    "id": "unseen_01",
+    "category": "unseen_format",
+    "expected_verdict": "legitimate",
+    "subject": "GitHub pull request review requested",
+    "text": "Hello Hamonta, @alex requested your review on pull request #42 ('Refactor TF-IDF calibration pipeline') in SmartMail-AI. Summary: replaced raw decision scores with Platt scaling and added unit tests for URL defanging."
+  },
+  {
+    "id": "unseen_02",
+    "category": "unseen_format",
+    "expected_verdict": "legitimate",
+    "subject": "Flight itinerary confirmation",
+    "text": "Booking reference AB74K9 is confirmed. Departure: March 14, 08:40 from Terminal 2. Arrival: 11:15. Baggage allowance includes one carry-on and one checked suitcase up to 23 kg. Have a pleasant journey."
+  },
+  {
+    "id": "unseen_03",
+    "category": "unseen_format",
+    "expected_verdict": "legitimate",
+    "subject": "Monthly utility statement",
+    "text": "Your electricity statement for November is now ready. Meter reading: 4,812 kWh. Total usage decreased by 6% compared with last month. Automatic bank draft is scheduled for December 28. No reply is needed."
+  },
+  {
+    "id": "unseen_04",
+    "category": "unseen_format",
+    "expected_verdict": "legitimate",
+    "subject": "Library return reminder",
+    "text": "Friendly reminder that 'Pattern Recognition and Machine Learning' is due in three days at the Engineering Library. You may renew it once through the campus portal if no other student placed a hold."
+  },
+  {
+    "id": "unseen_05",
+    "category": "unseen_format",
+    "expected_verdict": "legitimate",
+    "subject": "Conference paper notification",
+    "text": "Dear Author, thank you for submitting your manuscript to the Applied NLP Workshop. Reviews will be completed by February 10 and final camera-ready instructions will follow shortly after notification."
+  },
+  {
+    "id": "non_en_01",
+    "category": "non_english",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "مرحبا، يرجى تأكيد موعد الاجتماع غدا في الساعة العاشرة صباحا."
+  },
+  {
+    "id": "non_en_02",
+    "category": "non_english",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "Привет, подтвердите, пожалуйста, встречу завтра утром в десять часов."
+  },
+  {
+    "id": "non_en_03",
+    "category": "non_english",
+    "expected_verdict": "uncertain",
+    "subject": "",
+    "text": "你好，请确认明天上午十点的项目会议时间，谢谢。"
+  }
+]

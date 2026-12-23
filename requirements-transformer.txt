@@ -1,0 +1,4 @@
+# Optional heavy dependencies for Stage 4 Hugging Face Transformer benchmark.
+# Kept separate from requirements.txt so Streamlit Community Cloud stays fast and low-RAM.
+torch>=2.5.0
+transformers>=4.46.0
