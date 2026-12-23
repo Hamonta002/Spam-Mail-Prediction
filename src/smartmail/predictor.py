@@ -6,7 +6,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 import time
-from typing import Dict, List, Literal
+from typing import Dict, List, Literal, Optional
 
 import joblib
 import numpy as np
@@ -55,6 +55,7 @@ class PredictionResult:
     warnings: List[str] = field(default_factory=list)
     normalized_preview: str = ""
     latency_ms: float = 0.0
+    email_headers: Optional[Dict] = None
 
     def to_dict(self) -> Dict:
         return {
@@ -77,6 +78,7 @@ class PredictionResult:
             "warnings": self.warnings,
             "normalized_preview": self.normalized_preview,
             "latency_ms": self.latency_ms,
+            "email_headers": self.email_headers,
         }
 
 
@@ -266,6 +268,93 @@ class SmartMailPredictor:
             warnings=cleaned.warnings,
             normalized_preview=cleaned.normalized_text[:600],
             latency_ms=latency_ms,
+        )
+
+    def predict_parsed_email(
+        self,
+        parsed,
+        profile: str = "balanced",
+        explain: bool = True,
+    ) -> PredictionResult:
+        """Predict on a ParsedEmail (.eml / Gmail 'Download message' / 'Show original' / .mbox)."""
+        t0 = time.perf_counter()
+        base = self.predict(
+            text=parsed.analysis_text,
+            subject=parsed.subject,
+            profile=profile,
+            explain=explain,
+        )
+        # Re-scan BOTH plain and HTML bodies for URLs so multipart <a href> mismatches are caught.
+        url_summary = analyze_urls(parsed.url_scan_text)
+        has_critical_url = url_summary.max_risk_score >= 70
+        has_high_url = url_summary.max_risk_score >= 45
+
+        # Rebuild body indicators using the richer multipart URL scan + append header/auth/attachment indicators.
+        cleaned = clean_and_validate_email(parsed.analysis_text, subject=parsed.subject)
+        body_indicators = build_indicators(cleaned, url_summary, base.ood_report)
+        sev_rank = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
+        merged_indicators = sorted(
+            list(parsed.header_indicators) + body_indicators,
+            key=lambda ind: sev_rank.get(ind.severity, 9),
+        )
+
+        # Fuse header/auth/attachment & multipart URL risks honestly with calibrated verdict.
+        verdict = base.verdict
+        decision_reason = base.decision_reason
+        risk_score = max(base.risk_score, parsed.header_risk_score, url_summary.max_risk_score if has_high_url else 0)
+        label_display = base.label_display
+        confidence = base.confidence
+        t_low = base.thresholds["low"]
+
+        if parsed.has_critical_header_risk or (has_critical_url and url_summary.max_risk_score >= 70):
+            if verdict != "spam" and (base.spam_probability >= t_low or parsed.has_critical_header_risk or url_summary.has_display_mismatch or url_summary.has_brand_spoof):
+                verdict = "spam"
+                label_display = "Spam / Phishing"
+                confidence = max(base.confidence, min(0.95, max(parsed.header_risk_score, url_summary.max_risk_score) / 100.0))
+                if parsed.has_critical_header_risk:
+                    decision_reason = (
+                        "Critical email header, authentication (SPF/DKIM/DMARC), or attachment risk detected."
+                    )
+                else:
+                    decision_reason = (
+                        f"Critical phishing link (risk score {url_summary.max_risk_score}/100) detected in multipart email HTML."
+                    )
+        elif parsed.header_risk_score >= 35 and verdict == "legitimate":
+            verdict = "uncertain"
+            label_display = "Uncertain — Manual Review"
+            decision_reason = (
+                "Email text looks benign, but sender authentication/header or attachment checks flagged elevated risk — review manually."
+            )
+
+        # Keep risk score bounded cleanly.
+        if verdict == "legitimate":
+            risk_score = min(45, max(base.risk_score, int(parsed.header_risk_score * 0.6)))
+        elif verdict == "uncertain":
+            risk_score = min(85, max(base.risk_score, int(max(parsed.header_risk_score, url_summary.max_risk_score) * 0.85)))
+        else:
+            risk_score = min(100, risk_score)
+
+        return PredictionResult(
+            verdict=verdict,
+            label_display=label_display,
+            spam_probability=base.spam_probability,
+            legitimate_probability=base.legitimate_probability,
+            confidence=round(float(confidence), 4),
+            risk_score=int(risk_score),
+            decision_reason=decision_reason,
+            profile=base.profile,
+            thresholds=base.thresholds,
+            model_name=base.model_name,
+            model_version=base.model_version,
+            calibration_method=base.calibration_method,
+            ood_report=base.ood_report,
+            url_analysis=url_summary,
+            indicators=merged_indicators,
+            top_features=base.top_features,
+            warnings=base.warnings,
+            normalized_preview=base.normalized_preview,
+            latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+            email_headers=parsed.to_metadata_dict(),
         )
 
     def predict_batch(

@@ -1,17 +1,30 @@
 # SmartMail AI — Intelligent Spam and Phishing Detection
 
 [![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://spam-mail-prediction-o4z2fdkpev5nh6fel3ky7t.streamlit.app/)
+[![FastAPI on Render](https://img.shields.io/badge/FastAPI-Render%20API-46E3B7?logo=render&logoColor=black)](https://smartmail-ai-api.onrender.com/docs)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9.1-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 
-SmartMail AI classifies emails and messages as **Spam / Phishing**, **Legitimate**, or **Uncertain**, combining a calibrated multi-signal NLP classifier with static phishing URL inspection, gibberish/out-of-distribution (OOD) abstention, and human-readable explanations.
+SmartMail AI classifies emails and messages as **Spam / Phishing**, **Legitimate**, or **Uncertain**, combining a calibrated multi-signal NLP classifier with static phishing URL inspection, Gmail `.eml`/`.mbox` header verification, gibberish/out-of-distribution (OOD) abstention, and human-readable explanations.
+
+---
+
+## Live Links
+
+| Service | URL |
+| --- | --- |
+| **Streamlit Web App** | [spam-mail-prediction-o4z2fdkpev5nh6fel3ky7t.streamlit.app](https://spam-mail-prediction-o4z2fdkpev5nh6fel3ky7t.streamlit.app/) |
+| **FastAPI REST API** | [smartmail-ai-api.onrender.com](https://smartmail-ai-api.onrender.com/) |
+| **Interactive API Docs (Swagger)** | [smartmail-ai-api.onrender.com/docs](https://smartmail-ai-api.onrender.com/docs) |
+| **API Health Check** | [smartmail-ai-api.onrender.com/health](https://smartmail-ai-api.onrender.com/health) |
 
 ---
 
 ## Features
 
 - **Three-way calibrated decisions:** Outputs `spam`, `legitimate`, or `uncertain` with Platt/sigmoid-calibrated probabilities (`ECE = 0.0017`) and configurable threshold profiles (`low_fp`, `balanced`, `strict`).
+- **Real Gmail export analysis (`.eml`, `.mbox`, raw source):** Parses exported Google Gmail messages (`Download message`, `Show original`, Google Takeout `.mbox`) in memory to verify `SPF`, `DKIM`, and `DMARC` results, detect `From` / `Reply-To` / `Return-Path` mismatches and display-name brand spoofing, inspect multipart HTML links, and flag risky or double-extension attachment metadata without executing attachments.
 - **Obfuscation-aware preprocessing:** Strips HTML/scripts and zero-width Unicode characters, normalizes mixed-script homoglyphs (Cyrillic/Greek lookalikes), decodes leetspeak (`fr3e` -> `free`, `c1ick` -> `click`), collapses separator/spaced-out obfuscations (`f.r.e.e`, `c l i c k`), and sentinelizes structured entities (`__URL__`, `__EMAIL__`, `__MONEY__`, `__PHONE__`, `__NUM__`).
 - **Static phishing link analysis:** Extracts and defangs URLs (`hxxp`, `[.]`) offline and scores raw IP hosts, brand impersonation/typosquatting, suspicious TLDs, URL shorteners, Punycode/homographs, `@` authority tricks, non-standard ports, open redirects, risky file extensions, and HTML `<a href>` display-text mismatches.
 - **Gibberish & OOD detection:** Uses a smoothed English character bigram language model, raw-text repetition checks, keyboard-mash ratios, non-Latin script detection, vocabulary coverage, and matched word-feature counts to abstain rather than force predictions on invalid or unseen inputs.
@@ -149,6 +162,7 @@ uvicorn api.main:app --reload --port 8000
 | `GET /health` | Liveness, model metadata, calibration method, threshold profiles |
 | `GET /model-info` | Evaluation metrics, OOD stats, and stress-test summary |
 | `POST /predict` | Single-message prediction with indicators, URL findings, and feature contributions |
+| `POST /predict/eml` | Upload a Gmail `.eml` or raw RFC 5322 `.txt` email (headers, SPF/DKIM/DMARC, attachments, HTML links) |
 | `POST /predict/batch` | Batch prediction for up to 100 messages |
 | `GET /docs` | Interactive OpenAPI / Swagger UI |
 
@@ -186,10 +200,12 @@ Spam-Mail-Prediction/
 ├── app.py                        # Streamlit multipage entrypoint
 ├── app_pages/                    # Analyze email, Batch scanner, Model lab
 ├── api/main.py                   # FastAPI REST prediction service
-├── Dockerfile                    # Container build for FastAPI (port 7860)
+├── Dockerfile                    # Container build for FastAPI (port 7860 / $PORT)
+├── render.yaml                   # Render Docker web service blueprint
 ├── .streamlit/config.toml        # Light and dark theme configuration
 ├── src/smartmail/
 │   ├── preprocessing.py          # Cleaning, validation, homoglyph & leet decoding
+│   ├── email_parser.py           # Gmail .eml / .mbox / RFC 5322 header & attachment parser
 │   ├── url_analyzer.py           # Static phishing URL extraction & risk scoring
 │   ├── ood.py                    # Character bigram LM & gibberish/OOD detector
 │   ├── features.py               # Engineered email/URL/obfuscation meta-features

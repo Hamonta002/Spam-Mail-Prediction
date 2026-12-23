@@ -6,6 +6,11 @@ import pandas as pd
 import streamlit as st
 
 from app_pages.shared import load_predictor
+from smartmail.email_parser import (
+    looks_like_raw_email,
+    parse_eml_bytes,
+    parse_raw_email_text,
+)
 from smartmail.samples import EXAMPLE_MESSAGES
 
 st.title("SmartMail AI email analyzer", icon=":material/mark_email_read:")
@@ -67,14 +72,16 @@ with st.container(border=True):
 
 # Main input card.
 with st.container(border=True):
-    col_subj, col_prof = st.columns([2.2, 1.3], vertical_alignment="bottom")
-    with col_subj:
-        subject = st.text_input(
-            "Subject (optional)",
-            key="email_subject",
-            placeholder="e.g., URGENT: Your account requires verification",
-        )
-    with col_prof:
+    mode_col, prof_col = st.columns([1.4, 1.3], vertical_alignment="bottom")
+    with mode_col:
+        input_mode = st.segmented_control(
+            "Input source",
+            options=["paste", "gmail_file"],
+            format_func=lambda v: "Paste message" if v == "paste" else "Upload Gmail (.eml / .txt)",
+            default="paste",
+            key="analyze_input_mode",
+        ) or "paste"
+    with prof_col:
         profile = st.segmented_control(
             "Decision sensitivity",
             options=["low_fp", "balanced", "strict"],
@@ -87,16 +94,37 @@ with st.container(border=True):
             key="sensitivity_profile",
         ) or "balanced"
 
-    body = st.text_area(
-        "Email body or message",
-        height=190,
-        key="email_body",
-        placeholder="Paste the email content (plain text or raw HTML) here...",
-    )
+    uploaded_eml = None
+    subject = ""
+    body = ""
+    if input_mode == "paste":
+        subject = st.text_input(
+            "Subject (optional)",
+            key="email_subject",
+            placeholder="e.g., URGENT: Your account requires verification",
+        )
+        body = st.text_area(
+            "Email body, message, or raw Gmail 'Show original' text",
+            height=190,
+            key="email_body",
+            placeholder="Paste plain text, HTML, or raw RFC 5322 email source (with headers) here...",
+        )
+        analyze_label = "Analyze message"
+    else:
+        st.caption(
+            "Export from Google Gmail: open the email -> click **⋮ (More)** -> **Download message** (`.eml`) "
+            "or **Show original** -> **Download original**. Parsed strictly in memory; attachments are never saved or executed."
+        )
+        uploaded_eml = st.file_uploader(
+            "Upload exported Gmail file (.eml or .txt)",
+            type=["eml", "txt", "msg"],
+            key="gmail_eml_uploader",
+        )
+        analyze_label = "Analyze uploaded email"
 
     with st.container(horizontal=True):
         analyze_clicked = st.button(
-            "Analyze message",
+            analyze_label,
             type="primary",
             icon=":material/search_check:",
         )
@@ -107,12 +135,30 @@ with st.container(border=True):
         )
 
 if analyze_clicked:
-    st.session_state.last_result = predictor.predict(
-        text=body,
-        subject=subject,
-        profile=profile,
-        explain=True,
-    )
+    if input_mode == "gmail_file":
+        if uploaded_eml is None:
+            st.warning("Please upload a `.eml` or `.txt` file exported from Gmail first.", icon=":material/warning:")
+        else:
+            raw_bytes = uploaded_eml.getvalue()
+            if len(raw_bytes) > 10 * 1024 * 1024:
+                st.error("File exceeds the 10 MB upload limit.", icon=":material/error:")
+            else:
+                parsed = parse_eml_bytes(raw_bytes, filename=uploaded_eml.name)
+                st.session_state.last_result = predictor.predict_parsed_email(
+                    parsed, profile=profile, explain=True
+                )
+    elif looks_like_raw_email(body):
+        parsed = parse_raw_email_text(body, filename="pasted_original.eml")
+        st.session_state.last_result = predictor.predict_parsed_email(
+            parsed, profile=profile, explain=True
+        )
+    else:
+        st.session_state.last_result = predictor.predict(
+            text=body,
+            subject=subject,
+            profile=profile,
+            explain=True,
+        )
 
 result = st.session_state.last_result
 if result is None:
@@ -237,6 +283,59 @@ with col_feat:
                 .properties(height=max(240, 26 * len(fdf)))
             )
             st.altair_chart(chart)
+
+# Email header & authentication section (only shown for .eml / raw RFC 5322 inputs).
+if result.email_headers:
+    hdr = result.email_headers
+    with st.container(border=True):
+        st.subheader("Email headers, authentication & attachments", icon=":material/mail_lock:")
+        auth = hdr.get("auth_results") or {}
+        if auth:
+            with st.container(horizontal=True):
+                for mech in ("spf", "dkim", "dmarc"):
+                    val = auth.get(mech, "missing")
+                    color = "green" if val == "pass" else ("red" if val in {"fail", "permerror"} else ("orange" if val == "softfail" else "gray"))
+                    st.badge(f"{mech.upper()}: {val}", color=color)
+        else:
+            st.caption("No `Authentication-Results` or `Received-SPF` headers present in this file.")
+
+        st.table(
+            {
+                "File": hdr.get("filename") or "—",
+                "From": hdr.get("from") or "—",
+                "To": hdr.get("to") or "—",
+                "Subject": hdr.get("subject") or "—",
+                "Date": hdr.get("date") or "—",
+                "Reply-To": hdr.get("reply_to") or "—",
+                "Return-Path": hdr.get("return_path") or "—",
+                "Header risk score": f"{hdr.get('header_risk_score', 0)} / 100",
+            },
+            border="horizontal",
+            width="content",
+        )
+        atts = hdr.get("attachments") or []
+        if atts:
+            st.markdown("**Attachment metadata (never opened or executed)**")
+            adf = pd.DataFrame(
+                [
+                    {
+                        "Filename": a["filename"],
+                        "Type": a["content_type"],
+                        "Size (bytes)": a["size_bytes"],
+                        "Risky": a["is_risky"],
+                        "Severity": a["severity"].capitalize(),
+                        "Reason": a["risk_reason"] or "Standard attachment type.",
+                    }
+                    for a in atts
+                ]
+            )
+            st.dataframe(
+                adf,
+                hide_index=True,
+                column_config={
+                    "Risky": st.column_config.CheckboxColumn("Risky"),
+                },
+            )
 
 # URL / Phishing link analysis section.
 with st.container(border=True):

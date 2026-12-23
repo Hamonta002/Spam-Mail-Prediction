@@ -17,7 +17,7 @@ from pathlib import Path
 import sys
 from typing import Dict, List, Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -27,12 +27,14 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from smartmail import __version__
+from smartmail.email_parser import parse_eml_bytes
 from smartmail.predictor import SmartMailPredictor, THRESHOLD_PROFILES
 from smartmail.preprocessing import MAX_INPUT_CHARS
 
 MODEL_PATH = REPO_ROOT / "artifacts" / "smartmail_model.joblib"
 METRICS_PATH = REPO_ROOT / "artifacts" / "metrics.json"
 MAX_BATCH_SIZE = 100
+MAX_EML_BYTES = 10 * 1024 * 1024  # 10 MB upload cap
 
 _state: Dict[str, Optional[SmartMailPredictor]] = {"predictor": None}
 
@@ -173,6 +175,7 @@ class PredictResponse(BaseModel):
     warnings: List[str]
     normalized_preview: str
     latency_ms: float
+    email_headers: Optional[Dict] = None
 
 
 class BatchPredictResponse(BaseModel):
@@ -192,6 +195,7 @@ def root() -> Dict:
             "health": "GET /health",
             "model_info": "GET /model-info",
             "predict": "POST /predict",
+            "predict_eml": "POST /predict/eml",
             "predict_batch": "POST /predict/batch",
         },
     }
@@ -251,6 +255,22 @@ def predict_single(req: PredictRequest) -> Dict:
         explain=req.explain,
     )
     return res.to_dict()
+
+
+@app.post("/predict/eml", response_model=PredictResponse)
+async def predict_eml(
+    file: UploadFile = File(..., description="Gmail .eml ('Download message') or raw RFC 5322 .txt file."),
+    profile: Literal["balanced", "strict", "low_fp"] = Form(default="balanced"),
+    explain: bool = Form(default=True),
+) -> Dict:
+    raw_bytes = await file.read()
+    if len(raw_bytes) > MAX_EML_BYTES:
+        raise HTTPException(status_code=413, detail="Uploaded email file exceeds 10 MB limit.")
+    if not raw_bytes.strip():
+        raise HTTPException(status_code=422, detail="Uploaded email file is empty.")
+    pred = get_predictor()
+    parsed = parse_eml_bytes(raw_bytes, filename=file.filename or "message.eml")
+    return pred.predict_parsed_email(parsed, profile=profile, explain=explain).to_dict()
 
 
 @app.post("/predict/batch", response_model=BatchPredictResponse)

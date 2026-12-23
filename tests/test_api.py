@@ -81,3 +81,25 @@ def test_batch_predict_and_validation(client: TestClient):
 
     r_bad = client.post("/predict/batch", json={"messages": []})
     assert r_bad.status_code == 422
+
+
+def test_predict_eml_upload(client: TestClient):
+    eml = (
+        b"From: PayPal Alert <bad@evil-sender.xyz>\r\n"
+        b"Reply-To: collector@other.top\r\n"
+        b"Subject: URGENT Account Suspended\r\n"
+        b"Authentication-Results: mx.google.com; spf=fail; dmarc=fail\r\n"
+        b"Content-Type: text/plain; charset=utf-8\r\n\r\n"
+        b"Verify immediately at http://paypa1-secure.xyz/login\r\n"
+    )
+    r = client.post(
+        "/predict/eml",
+        files={"file": ("gmail_sample.eml", eml, "message/rfc822")},
+        data={"profile": "balanced", "explain": "true"},
+    )
+    assert r.status_code == 200
+    body = r.json()
+    assert body["verdict"] == "spam"
+    assert body["email_headers"]["auth_results"]["dmarc"] == "fail"
+    assert body["url_analysis"]["has_brand_spoof"] is True
+

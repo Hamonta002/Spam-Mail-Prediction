@@ -375,6 +375,7 @@ with tab_api:
             "GET /health": "Service liveness, model version, calibration method, threshold profiles",
             "GET /model-info": "Benchmark metrics, OOD rejection stats, and stress-test summary",
             "POST /predict": "Classify one message with calibrated probability, indicators, and URL risk analysis",
+            "POST /predict/eml": "Upload and analyze a Gmail .eml or raw RFC 5322 .txt email (headers, SPF/DKIM/DMARC, attachments, HTML links)",
             "POST /predict/batch": "Classify up to 100 messages in a single request",
             "GET /docs": "Interactive OpenAPI / Swagger UI",
         },
