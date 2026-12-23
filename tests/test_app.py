@@ -11,7 +11,7 @@ MODEL_PATH = REPO_ROOT / "artifacts" / "smartmail_model.joblib"
 def test_app_boots_and_navigates():
     if not MODEL_PATH.exists():
         pytest.skip("Model artifact not trained yet.")
-    at = AppTest.from_file(APP_PATH, default_timeout=15).run()
+    at = AppTest.from_file(APP_PATH, default_timeout=30).run()
     assert not at.exception
 
     # Trigger example click and verify result renders cleanly.

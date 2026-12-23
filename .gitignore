@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .pytest_cache/
+.streamlit/secrets.toml
 data/raw/
 artifacts/transformer_model/
 *.part

@@ -150,6 +150,17 @@ pip install -r requirements-transformer.txt
 streamlit run app.py
 ```
 
+#### Optional: Direct Gmail OAuth 2.0 Connection
+
+To enable the **Connect Gmail** tab (read-only `gmail.readonly` scope, ephemeral in-memory access tokens), copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (or paste into Streamlit Community Cloud -> **Settings -> Secrets**):
+
+```toml
+[gmail]
+client_id = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+client_secret = "YOUR_GOOGLE_CLIENT_SECRET"
+redirect_uri = "https://spam-mail-prediction-o4z2fdkpev5nh6fel3ky7t.streamlit.app"
+```
+
 ### FastAPI Service
 
 ```bash
@@ -206,6 +217,7 @@ Spam-Mail-Prediction/
 ├── src/smartmail/
 │   ├── preprocessing.py          # Cleaning, validation, homoglyph & leet decoding
 │   ├── email_parser.py           # Gmail .eml / .mbox / RFC 5322 header & attachment parser
+│   ├── gmail_client.py           # Read-only Google OAuth 2.0 & Gmail REST API client
 │   ├── url_analyzer.py           # Static phishing URL extraction & risk scoring
 │   ├── ood.py                    # Character bigram LM & gibberish/OOD detector
 │   ├── features.py               # Engineered email/URL/obfuscation meta-features

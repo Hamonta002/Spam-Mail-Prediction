@@ -11,6 +11,18 @@ from smartmail.email_parser import (
     parse_eml_bytes,
     parse_raw_email_text,
 )
+from smartmail.gmail_client import (
+    GmailClientError,
+    build_authorization_url,
+    create_signed_state,
+    exchange_code_for_token,
+    fetch_raw_message_bytes,
+    get_profile_email,
+    list_messages,
+    load_gmail_oauth_config,
+    revoke_token,
+    verify_signed_state,
+)
 from smartmail.samples import EXAMPLE_MESSAGES
 
 st.title("SmartMail AI email analyzer", icon=":material/mark_email_read:")
@@ -29,12 +41,68 @@ if predictor is None:
     st.stop()
 
 # Session state defaults.
-if "email_subject" not in st.session_state:
-    st.session_state.email_subject = ""
-if "email_body" not in st.session_state:
-    st.session_state.email_body = ""
-if "last_result" not in st.session_state:
-    st.session_state.last_result = None
+st.session_state.setdefault("email_subject", "")
+st.session_state.setdefault("email_body", "")
+st.session_state.setdefault("last_result", None)
+st.session_state.setdefault("gmail_access_token", None)
+st.session_state.setdefault("gmail_user_email", "")
+st.session_state.setdefault("gmail_messages", [])
+st.session_state.setdefault("gmail_last_query", None)
+st.session_state.setdefault("gmail_oauth_notice", None)
+
+gmail_cfg = load_gmail_oauth_config(st.secrets if hasattr(st, "secrets") else None)
+
+# Handle Google OAuth 2.0 redirect callback (?code=...&state=...) BEFORE rendering widgets.
+_qp_keys = ("code", "state", "scope", "error", "error_description", "authuser", "prompt", "hd")
+if "code" in st.query_params or "error" in st.query_params:
+    oauth_err = st.query_params.get("error")
+    oauth_code = st.query_params.get("code")
+    oauth_state = st.query_params.get("state", "")
+    # Clear sensitive redirect params immediately so reloads cannot replay a spent auth code.
+    for _k in _qp_keys:
+        if _k in st.query_params:
+            del st.query_params[_k]
+
+    if oauth_err:
+        st.session_state["gmail_oauth_notice"] = ("error", f"Google sign-in was cancelled or denied (`{oauth_err}`).")
+        st.session_state["analyze_input_mode"] = "gmail_oauth"
+    elif gmail_cfg is None:
+        st.session_state["gmail_oauth_notice"] = ("error", "Gmail OAuth credentials are not configured in Streamlit secrets.")
+        st.session_state["analyze_input_mode"] = "gmail_oauth"
+    elif not verify_signed_state(str(oauth_state), gmail_cfg.client_secret):
+        st.session_state["gmail_oauth_notice"] = ("error", "OAuth security state check failed or expired. Please try connecting again.")
+        st.session_state["analyze_input_mode"] = "gmail_oauth"
+    elif oauth_code:
+        try:
+            tok = exchange_code_for_token(gmail_cfg, str(oauth_code))
+            access_token = str(tok["access_token"])
+            user_email = get_profile_email(access_token)
+            st.session_state["gmail_access_token"] = access_token
+            st.session_state["gmail_user_email"] = user_email
+            st.session_state["gmail_messages"] = list_messages(access_token, query="in:inbox", max_results=20)
+            st.session_state["gmail_last_query"] = "in:inbox"
+            st.session_state["gmail_oauth_notice"] = ("success", f"Connected to **{user_email}** (read-only session).")
+            st.session_state["analyze_input_mode"] = "gmail_oauth"
+        except GmailClientError as exc:
+            st.session_state["gmail_oauth_notice"] = ("error", str(exc))
+            st.session_state["analyze_input_mode"] = "gmail_oauth"
+
+if st.session_state.get("gmail_oauth_notice"):
+    lvl, msg = st.session_state.pop("gmail_oauth_notice")
+    if lvl == "success":
+        st.success(msg, icon=":material/check_circle:")
+    else:
+        st.error(msg, icon=":material/error:")
+
+
+def _disconnect_gmail() -> None:
+    tok = st.session_state.get("gmail_access_token")
+    if tok:
+        revoke_token(tok)
+    st.session_state["gmail_access_token"] = None
+    st.session_state["gmail_user_email"] = ""
+    st.session_state["gmail_messages"] = []
+    st.session_state["gmail_last_query"] = None
 
 
 def _apply_example(ex_id: str) -> None:
@@ -72,12 +140,16 @@ with st.container(border=True):
 
 # Main input card.
 with st.container(border=True):
-    mode_col, prof_col = st.columns([1.4, 1.3], vertical_alignment="bottom")
+    mode_col, prof_col = st.columns([1.65, 1.15], vertical_alignment="bottom")
     with mode_col:
         input_mode = st.segmented_control(
             "Input source",
-            options=["paste", "gmail_file"],
-            format_func=lambda v: "Paste message" if v == "paste" else "Upload Gmail (.eml / .txt)",
+            options=["paste", "gmail_file", "gmail_oauth"],
+            format_func=lambda v: {
+                "paste": "Paste message",
+                "gmail_file": "Upload .eml / .txt",
+                "gmail_oauth": "Connect Gmail",
+            }[v],
             default="paste",
             key="analyze_input_mode",
         ) or "paste"
@@ -95,8 +167,12 @@ with st.container(border=True):
         ) or "balanced"
 
     uploaded_eml = None
+    selected_gmail_id = None
+    selected_gmail_label = ""
     subject = ""
     body = ""
+    analyze_clicked = False
+
     if input_mode == "paste":
         subject = st.text_input(
             "Subject (optional)",
@@ -109,8 +185,19 @@ with st.container(border=True):
             key="email_body",
             placeholder="Paste plain text, HTML, or raw RFC 5322 email source (with headers) here...",
         )
-        analyze_label = "Analyze message"
-    else:
+        with st.container(horizontal=True):
+            analyze_clicked = st.button(
+                "Analyze message",
+                type="primary",
+                icon=":material/search_check:",
+            )
+            st.button(
+                "Clear",
+                icon=":material/delete_sweep:",
+                on_click=_clear_inputs,
+            )
+
+    elif input_mode == "gmail_file":
         st.caption(
             "Export from Google Gmail: open the email -> click **⋮ (More)** -> **Download message** (`.eml`) "
             "or **Show original** -> **Download original**. Parsed strictly in memory; attachments are never saved or executed."
@@ -120,22 +207,159 @@ with st.container(border=True):
             type=["eml", "txt", "msg"],
             key="gmail_eml_uploader",
         )
-        analyze_label = "Analyze uploaded email"
+        with st.container(horizontal=True):
+            analyze_clicked = st.button(
+                "Analyze uploaded email",
+                type="primary",
+                icon=":material/search_check:",
+            )
+            st.button(
+                "Clear",
+                icon=":material/delete_sweep:",
+                on_click=_clear_inputs,
+            )
 
-    with st.container(horizontal=True):
-        analyze_clicked = st.button(
-            analyze_label,
-            type="primary",
-            icon=":material/search_check:",
-        )
-        st.button(
-            "Clear",
-            icon=":material/delete_sweep:",
-            on_click=_clear_inputs,
-        )
+    else:
+        access_token = st.session_state.get("gmail_access_token")
+        if gmail_cfg is None:
+            st.info(
+                "Direct Gmail sign-in requires Google OAuth 2.0 credentials configured in Streamlit Secrets (`[gmail]`).",
+                icon=":material/key:",
+            )
+            with st.expander("How to enable Connect Gmail (free Testing mode for up to 100 test users)"):
+                st.markdown(
+                    "1. Open [Google Cloud Console](https://console.cloud.google.com/) and enable the **Gmail API**.\n"
+                    "2. Under **OAuth consent screen**, choose **External**, keep status in **Testing**, and add your Gmail address under **Test users**.\n"
+                    "3. Under **Credentials -> Create credentials -> OAuth client ID**, choose **Web application** and add your app URL as an **Authorized redirect URI**.\n"
+                    "4. Add the following to `.streamlit/secrets.toml` (local) or **Streamlit Cloud -> App Settings -> Secrets**:"
+                )
+                st.code(
+                    '[gmail]\n'
+                    'client_id = "YOUR_CLIENT_ID.apps.googleusercontent.com"\n'
+                    'client_secret = "YOUR_CLIENT_SECRET"\n'
+                    'redirect_uri = "https://spam-mail-prediction-o4z2fdkpev5nh6fel3ky7t.streamlit.app"',
+                    language="toml",
+                )
+        elif not access_token:
+            state = create_signed_state(gmail_cfg.client_secret)
+            auth_url = build_authorization_url(gmail_cfg, state)
+            st.caption(
+                "Sign in with Google using **read-only** Gmail access (`gmail.readonly`). "
+                "Your access token stays only in memory for this session and is never stored on disk."
+            )
+            st.link_button(
+                "Connect Gmail (read-only)",
+                url=auth_url,
+                type="primary",
+                icon=":material/mail:",
+            )
+        else:
+            head_l, head_r = st.columns([2.5, 1], vertical_alignment="center")
+            with head_l:
+                st.badge(
+                    f"Connected: {st.session_state.get('gmail_user_email') or 'Gmail'}",
+                    icon=":material/verified:",
+                    color="green",
+                )
+            with head_r:
+                st.button(
+                    "Disconnect Gmail",
+                    icon=":material/logout:",
+                    on_click=_disconnect_gmail,
+                )
+
+            f_col, q_col, n_col, b_col = st.columns([1.2, 1.8, 0.7, 0.8], vertical_alignment="bottom")
+            with f_col:
+                folder = st.selectbox(
+                    "Folder",
+                    options=["in:inbox", "in:spam", "in:anywhere"],
+                    format_func=lambda q: {"in:inbox": "Inbox", "in:spam": "Spam", "in:anywhere": "All mail"}[q],
+                    key="gmail_folder",
+                )
+            with q_col:
+                custom_q = st.text_input(
+                    "Filter (optional Gmail search)",
+                    placeholder="e.g., subject:invoice OR newer_than:7d",
+                    key="gmail_custom_query",
+                )
+            with n_col:
+                max_n = st.number_input("Count", min_value=5, max_value=50, value=20, key="gmail_max_results")
+            with b_col:
+                refresh_clicked = st.button("Load mail", icon=":material/refresh:")
+
+            effective_query = f"{folder} {custom_q.strip()}".strip() if custom_q.strip() else folder
+            if refresh_clicked or st.session_state.get("gmail_last_query") != effective_query:
+                try:
+                    with st.spinner("Loading recent Gmail messages..."):
+                        st.session_state["gmail_messages"] = list_messages(
+                            access_token, query=effective_query, max_results=int(max_n)
+                        )
+                        st.session_state["gmail_last_query"] = effective_query
+                except GmailClientError as exc:
+                    st.error(str(exc), icon=":material/error:")
+                    if "expired" in str(exc).lower():
+                        _disconnect_gmail()
+
+            msgs = st.session_state.get("gmail_messages") or []
+            if not msgs:
+                st.caption("No matching messages found in this folder.")
+            else:
+                mdf = pd.DataFrame(
+                    [
+                        {
+                            "Subject": m.subject,
+                            "From": m.sender,
+                            "Date": m.date,
+                            "Snippet": m.snippet[:120],
+                        }
+                        for m in msgs
+                    ]
+                )
+                sel_event = st.dataframe(
+                    mdf,
+                    hide_index=True,
+                    on_select="rerun",
+                    selection_mode="single-row",
+                    key="gmail_inbox_table",
+                )
+                sel_rows = sel_event.selection.rows if sel_event and sel_event.selection else []
+                if sel_rows:
+                    chosen = msgs[sel_rows[0]]
+                    selected_gmail_id = chosen.message_id
+                    selected_gmail_label = f"{chosen.subject} ({chosen.sender})"
+                    st.caption(f"Selected: **{selected_gmail_label}**")
+                else:
+                    st.caption("Click any row in the table above to select an email.")
+
+                with st.container(horizontal=True):
+                    analyze_clicked = st.button(
+                        "Analyze selected email",
+                        type="primary",
+                        icon=":material/search_check:",
+                        disabled=selected_gmail_id is None,
+                    )
+                    st.button(
+                        "Clear result",
+                        icon=":material/delete_sweep:",
+                        on_click=_clear_inputs,
+                    )
 
 if analyze_clicked:
-    if input_mode == "gmail_file":
+    if input_mode == "gmail_oauth":
+        access_token = st.session_state.get("gmail_access_token")
+        if not access_token or not selected_gmail_id:
+            st.warning("Select an email from your Gmail list first.", icon=":material/warning:")
+        else:
+            try:
+                with st.spinner("Fetching raw email & scanning headers, links, and attachments..."):
+                    raw_bytes = fetch_raw_message_bytes(access_token, selected_gmail_id)
+                parsed = parse_eml_bytes(raw_bytes, filename=f"gmail_{selected_gmail_id}.eml")
+                st.session_state.last_result = predictor.predict_parsed_email(
+                    parsed, profile=profile, explain=True
+                )
+            except GmailClientError as exc:
+                st.error(str(exc), icon=":material/error:")
+    elif input_mode == "gmail_file":
         if uploaded_eml is None:
             st.warning("Please upload a `.eml` or `.txt` file exported from Gmail first.", icon=":material/warning:")
         else:
