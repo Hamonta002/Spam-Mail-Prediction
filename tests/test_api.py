@@ -14,7 +14,12 @@ def client() -> TestClient:
         yield c
 
 
-def test_health_endpoint(client: TestClient):
+def test_root_and_health_endpoints(client: TestClient):
+    r0 = client.get("/")
+    assert r0.status_code == 200
+    assert r0.json()["status"] == "ok"
+    assert r0.json()["docs"] == "/docs"
+
     r = client.get("/health")
     assert r.status_code == 200
     body = r.json()

@@ -181,6 +181,22 @@ class BatchPredictResponse(BaseModel):
     results: List[PredictResponse]
 
 
+@app.get("/")
+def root() -> Dict:
+    return {
+        "service": "SmartMail AI Prediction API",
+        "version": __version__,
+        "status": "ok",
+        "docs": "/docs",
+        "endpoints": {
+            "health": "GET /health",
+            "model_info": "GET /model-info",
+            "predict": "POST /predict",
+            "predict_batch": "POST /predict/batch",
+        },
+    }
+
+
 @app.get("/health")
 def health() -> Dict:
     pred = get_predictor()
